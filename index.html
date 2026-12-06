@@ -3,120 +3,1154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bozhao Li, master's student at Beihang University. Research and projects in robot learning, whole-body control, aerial robotics, simulation, and scene reconstruction.">
+  <meta name="description" content="Bozhao Li — M.S. student at Beihang University specializing in robot learning, whole-body control, agile aerial visual landing, contact-rich manipulation, Real2Sim 3DGS, and ROS 2 / Isaac ROS systems.">
   <meta name="author" content="Bozhao Li">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Bozhao Li | Robotics">
-  <meta property="og:description" content="Robot learning, control, and autonomous systems. Selected projects, demonstrations, and research by Bozhao Li.">
+  <meta property="og:title" content="Bozhao Li | Robotics &amp; Embodied Systems">
+  <meta property="og:description" content="End-to-end robotics research and engineering: agile aerial landing, contact-rich manipulation, whole-body RL, 3DGS Real2Sim, and open-source Jetson / Isaac ROS infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wee733.github.io/">
-  <title>Bozhao Li | Robotics</title>
+  <title>Bozhao Li | Robotics &amp; Embodied Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to content</a>
-  <header class="site-header"><nav class="container" aria-label="Main navigation"><a class="name-link" href="#about">Bozhao Li</a><div><a href="#about">About</a><a href="#work">Work</a><a href="#papers">Papers</a></div></nav></header>
-  <main class="container">
-    <section class="about" id="about">
-      <div class="about-copy">
-        <h1>Bozhao Li <span lang="zh-CN">李博钊</span></h1>
-        <p>I am a master's student in Cyberspace Security at Beihang University. Previously, I received my bachelor's degree in Computer and Information Science from Southwest University.</p>
-        <p>My interests are in <strong>robot learning, control, and autonomous systems</strong>. I work with legged robots, manipulators, and aerial robots, and I am interested in how dynamics, sensing, and control shape the behavior of learned policies.</p>
-        <p>Recently, I have been working on whole-body control for a quadruped with an arm, visual landing with an actuated gimbal, and scene reconstruction for simulation. This page collects some of my research and engineering work.</p>
-        <p class="zh" lang="zh-CN">我是北京航空航天大学网络空间安全专业硕士生，本科毕业于西南大学计算机与信息科学专业。我关注机器人学习、控制与自主系统，近期主要研究腿臂协同控制、无人机与云台联合视觉降落，以及面向仿真的场景重建。</p>
-        <p class="contact"><a href="mailto:libozhaovo@buaa.edu.cn">Email</a><span aria-hidden="true">/</span><a href="https://github.com/wee733" target="_blank" rel="noreferrer">GitHub</a></p>
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-zh="跳至正文">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about">
+        <span data-en="Bozhao Li" data-zh="李博钊">Bozhao Li</span>
+        <span class="brand-sub" data-en="Robotics &amp; Embodied AI" data-zh="机器人与具身智能">Robotics &amp; Embodied AI</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#flagship" data-en="Flagship" data-zh="核心项目">Flagship</a>
+          <a href="#open-source" data-en="Open Source" data-zh="开源系统栈">Open Source</a>
+          <a href="#engineering" data-en="System ID" data-zh="辨识与仿真">System ID</a>
+          <a href="#papers" data-en="Papers" data-zh="论文成果">Papers</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
       </div>
-      <figure class="portrait"><img src="media/web/portrait.jpg" alt="Bozhao Li" width="1001" height="1230"></figure>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-en="M.S. Student · Beihang University · Robot Learning &amp; Systems" data-zh="北京航空航天大学硕士生 · 机器人学习、控制与系统">M.S. Student · Beihang University · Robot Learning &amp; Systems</span>
+          </div>
+          <h1>
+            <span data-en="Bozhao Li" data-zh="李博钊">Bozhao Li</span>
+            <span class="name-zh" data-en="李博钊" data-zh="Bozhao Li">李博钊</span>
+          </h1>
+          <p class="hero-lead"
+             data-en="I build end-to-end learning and control systems for physical robots — spanning quadruped manipulators, agile quadrotors with actuated gimbals, and 6-DoF arms."
+             data-zh="专注于物理机器人的端到端学习、控制与真机部署系统，覆盖四足移动操作（Unitree B2 + ARX R5A）、云台无人机敏捷视觉降落以及强接触机械臂操作。">
+            I build end-to-end learning and control systems for physical robots — spanning quadruped manipulators, agile quadrotors with actuated gimbals, and 6-DoF arms.
+          </p>
+          <p class="hero-bio"
+             data-en="M.S. candidate in Cyberspace Security at Beihang University (B.S. in Computer and Information Science, Southwest University). My work bridges the full robotics stack: system identification and Real2Sim 3D Gaussian Splatting, GPU-accelerated RL and synthetic data factories (Isaac Lab / Newton / AutoData), and low-latency C++17 / ROS 2 / Isaac ROS 5 hardware deployment on Jetson."
+             data-zh="北京航空航天大学网络空间安全专业硕士在读，本科毕业于西南大学计算机与信息科学专业。工作贯通机器人全栈：从实机动力学辨识与 Real2Sim 高斯重建，到 GPU 强化学习与合成数据工厂（Isaac Lab / Newton / AutoData），再到 Jetson 端侧 C++17 / ROS 2 / Isaac ROS 5 低延迟真机部署。">
+            M.S. candidate in Cyberspace Security at Beihang University (B.S. in Computer and Information Science, Southwest University). My work bridges the full robotics stack: system identification and Real2Sim 3D Gaussian Splatting, GPU-accelerated RL and synthetic data factories (Isaac Lab / Newton / AutoData), and low-latency C++17 / ROS 2 / Isaac ROS 5 hardware deployment on Jetson.
+          </p>
+          <div class="hero-tags">
+            <span class="pill" data-en="Whole-Body RL &amp; Sim2Real" data-zh="全身强化学习与 Sim2Real">Whole-Body RL &amp; Sim2Real</span>
+            <span class="pill" data-en="Active Aerial Vision &amp; Landing" data-zh="无人机主动视觉与降落">Active Aerial Vision &amp; Landing</span>
+            <span class="pill" data-en="Contact-Rich Manipulation &amp; Data" data-zh="强接触操作与合成数据闭环">Contact-Rich Manipulation &amp; Data</span>
+            <span class="pill" data-en="3DGS / NuRec Real2Sim" data-zh="3DGS / NuRec 场景重建">3DGS / NuRec Real2Sim</span>
+            <span class="pill" data-en="Jetson · Isaac ROS 5 · C++17" data-zh="Jetson · Isaac ROS 5 · C++17 驱动">Jetson · Isaac ROS 5 · C++17</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/wee733" target="_blank" rel="noreferrer">
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub · wee733</span>
+            </a>
+            <a class="btn" href="mailto:libozhaovo@buaa.edu.cn">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 4.7L16.5 6"/></svg>
+              <span>libozhaovo@buaa.edu.cn</span>
+            </a>
+            <a class="btn" href="#flagship" data-en="Explore Work ↓" data-zh="浏览核心项目 ↓">Explore Work ↓</a>
+          </div>
+        </div>
+
+        <figure class="portrait-card">
+          <img src="media/web/portrait.jpg" alt="Bozhao Li" width="1001" height="1230">
+          <figcaption class="portrait-meta" data-en="Beihang University · Beijing" data-zh="北京航空航天大学 · 北京">Beihang University · Beijing</figcaption>
+        </figure>
+      </div>
+
+      <!-- 30-second interviewer metrics strip -->
+      <div class="metrics-strip" aria-label="Key verified metrics">
+        <div class="metric-card">
+          <div class="metric-value"><span class="accent-num">89.1%</span> · 3.2 cm</div>
+          <div class="metric-label"
+               data-en="Dynamic tilted-deck RL landing (vs. 42.6% MPC) &amp; real quadrotor touchdown error"
+               data-zh="动态倾斜甲板 RL 降落成功率（MPC 42.6%）与实机静态靶 6/6 最低落点误差">
+            Dynamic tilted-deck RL landing (vs. 42.6% MPC) &amp; real quadrotor touchdown error
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value"><span class="accent-num">80%</span> (8/10)</div>
+          <div class="metric-label"
+               data-en="Closed-loop ACT door opening on unseen stations via 24-env 3DGS + AutoData pipeline"
+               data-zh="未见随机站位 ACT 强接触开门闭环成功率（24 工位 3DGS + AutoData 工厂）">
+            Closed-loop ACT door opening on unseen stations via 24-env 3DGS + AutoData pipeline
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-html data-en='<span class="accent-num">97%</span> Drift Cut' data-zh='<span class="accent-num">97%</span> 漂移降幅'><span class="accent-num">97%</span> Drift Cut</div>
+          <div class="metric-label"
+               data-en="Real Unitree B2 + ARX R5A 25 m corridor drift reduced from 5.18 m to 0.15 m"
+               data-zh="真机 B2+ARX 25 m 走廊横向漂移由 5.18 m 压至 0.15 m（冻结 18-DoF 策略）">
+            Real Unitree B2 + ARX R5A 25 m corridor drift reduced from 5.18 m to 0.15 m
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" data-html data-en='<span class="accent-num">10</span> Public Repos' data-zh='<span class="accent-num">10</span> 开源仓库'><span class="accent-num">10</span> Public Repos</div>
+          <div class="metric-label"
+               data-en="Open-source Jetson / Isaac ROS 5 CUDA drivers, C++17 gimbal &amp; Zenoh middleware"
+               data-zh="开源 Jetson / Isaac ROS 5 CUDA 零拷贝视觉、C++17 云台驱动与 Zenoh 路由栈">
+            Open-source Jetson / Isaac ROS 5 CUDA drivers, C++17 gimbal &amp; Zenoh middleware
+          </div>
+        </div>
+      </div>
     </section>
-    <section id="work">
-      <div class="section-heading"><h2>Selected work</h2><p>Projects in learning, simulation, and robot systems.</p></div>
-      <nav class="topics" aria-label="Project topics"><a href="#whole-body">Whole-body control</a><a href="#manipulation">Manipulation</a><a href="#landing">Aerial robotics</a><a href="#reconstruction">Reconstruction</a><a href="#actuators">System identification</a></nav>
-<article class="project" id="whole-body">
-  <div class="project-intro">
-    <header><p class="project-label">01 / B2ARX · robot learning and deployment</p><h3>Whole-body control and simulation for B2ARX</h3><div class="project-links"><span class="source-note">Research project · source not public</span></div></header>
-    <div><p>I study whole-body control with a Unitree B2 and an ARX R5A arm. The reaching policies combine PPO, teacher–student learning, and observation history, with a separate MuJoCo runtime for deployment. I also use this platform to explore ski-and-pole locomotion, combining parametric equipment models with rigid-body and MPM snow simulation.</p><p class="zh" lang="zh-CN">我在 Unitree B2 与 ARX R5A 上研究全身控制，结合 PPO、教师—学生学习和历史观测训练到达策略，并维护独立的 MuJoCo 部署工程。同时基于这一平台探索双雪板与单杖运动，将参数化器材建模、刚体接触和 MPM 雪地仿真结合起来。</p><p class="technology"><strong>Methods &amp; tools.</strong> Isaac Lab, Newton/MJWarp, PyTorch, and RSL-RL for learning; identified arm dynamics and MuJoCo / TorchScript / ONNX Runtime for deployment; CadQuery, OpenUSD, and MPM for equipment and snow simulation.</p></div>
-  </div>
-  <div class="media-grid "><figure><video controls playsinline preload="none" poster="media/web/recent/b2-student.jpg" aria-label="Student-policy replay in Newton · high target · 2.5× speed"><source src="media/web/recent/b2-student.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/b2-student.mp4">Open video</a>.</video><figcaption>Student-policy replay in Newton · high target · 2.5× speed</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/b2arx-sim2real.jpg" aria-label="Earlier demonstration: Isaac Lab, MuJoCo, and the physical B2 + ARX robot."><source src="media/web/b2arx-sim2real.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/b2arx-sim2real.mp4">Open video</a>.</video><figcaption>Earlier demonstration: Isaac Lab, MuJoCo, and the physical B2 + ARX robot.</figcaption></figure></div><div class="media-grid three supporting-media"><figure><a class="image-link" href="media/web/recent/b2-workspace-crop.jpg" target="_blank" rel="noreferrer" aria-label="Open full image: Reachable workspace · blue: nominal arm region; orange: whole-body extension."><img src="media/web/recent/b2-workspace-crop.jpg" alt="Reachable workspace · blue: nominal arm region; orange: whole-body extension." width="900" height="900" loading="lazy" decoding="async"></a><figcaption>Reachable workspace · blue: nominal arm region; orange: whole-body extension.</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/recent/ski-scene.jpg" aria-label="Robot, equipment, and snow · nominal-pose simulation"><source src="media/web/recent/ski-scene.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/ski-scene.mp4">Open video</a>.</video><figcaption>Robot, equipment, and snow · nominal-pose simulation</figcaption></figure>
-<figure><a class="image-link" href="media/web/recent/ski-pair.png" target="_blank" rel="noreferrer" aria-label="Open full image: Parametric ski geometry and mounting design."><img src="media/web/recent/ski-pair.png" alt="Parametric ski geometry and mounting design." width="1500" height="850" loading="lazy" decoding="async"></a><figcaption>Parametric ski geometry and mounting design.</figcaption></figure></div>
-  <p class="media-note">The skiing clip shows a simulation prototype; sustained pole-driven motion is still under development.</p>
-</article>
-<article class="project" id="manipulation">
-  <div class="project-intro">
-    <header><p class="project-label">02 / ARX R5A · planning, contact, and camera observations</p><h3>Contact-rich manipulation and demonstration generation</h3><div class="project-links"><a href="https://github.com/wee733/arx-r5-isaac-sim" target="_blank" rel="noreferrer">Simulation &amp; data ↗</a> <a href="https://github.com/wee733/Isaac_Ros_CuMotion_ArxR5a" target="_blank" rel="noreferrer">ROS 2 / cuMotion ↗</a> <a href="https://github.com/wee733/isaac_ros_manipulation_arx_r5a" target="_blank" rel="noreferrer">Perception &amp; manipulation ↗</a></div></header>
-    <div><p>I developed an ARX R5A door-opening environment that combines cuMotion planning with PhysX contact simulation. It models the handle, latch, and door panel, and records synchronized overview and wrist-camera observations. The demonstrations cover keeping hold of the knob and transferring the grasp to the door edge, with variations in door pose and appearance.</p><p class="zh" lang="zh-CN">我为 ARX R5A 搭建了开门操作仿真环境，结合 cuMotion 规划和 PhysX 接触仿真，建模把手、门锁与门板，并同步记录全景和腕部相机。示范覆盖持续抓旋钮、换抓门边两种策略，以及门的摆位和外观变化。</p><p class="technology"><strong>Methods &amp; tools.</strong> Isaac Sim / Isaac Lab, PhysX, cuMotion, SkillGen, and HDF5 for simulated demonstrations; ROS 2, MoveIt 2, and ros2_control for planning and execution interfaces.</p></div>
-  </div>
-  <div class="media-grid "><figure><video controls playsinline preload="none" poster="media/web/recent/door-regrasp.jpg" aria-label="Door-edge regrasp · overview camera · PhysX simulation"><source src="media/web/recent/door-regrasp.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/door-regrasp.mp4">Open video</a>.</video><figcaption>Door-edge regrasp · overview camera · PhysX simulation</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/recent/door-regrasp-wrist.jpg" aria-label="The same door-edge demonstration · wrist camera"><source src="media/web/recent/door-regrasp-wrist.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/door-regrasp-wrist.mp4">Open video</a>.</video><figcaption>The same door-edge demonstration · wrist camera</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/recent/door-knob.jpg" aria-label="Opening while holding the knob · a different door pose and appearance"><source src="media/web/recent/door-knob.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/door-knob.mp4">Open video</a>.</video><figcaption>Opening while holding the knob · a different door pose and appearance</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/recent/door-knob-wrist.jpg" aria-label="The same knob-hold demonstration · wrist camera"><source src="media/web/recent/door-knob-wrist.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/door-knob-wrist.mp4">Open video</a>.</video><figcaption>The same knob-hold demonstration · wrist camera</figcaption></figure></div>
-  <p class="media-note">These are physics-based demonstrations for data generation. GR00T policy training is a separate next step.</p>
-</article>
-<article class="project" id="mobile-robot">
-  <div class="project-intro">
-    <header><p class="project-label">03 / B2ARX · perception and navigation</p><h3>Mobile manipulation in reconstructed environments</h3><div class="project-links"><a href="https://github.com/wee733/B2Arx_Isaac_Sim" target="_blank" rel="noreferrer">Code ↗</a></div></header>
-    <div><p>Alongside policy training, I maintain an Isaac Sim workspace for the B2 and ARX robot. It brings together stereo and lidar sensing, a wrist RGB-D camera, locomotion policies, and the ROS 2 interfaces used by Isaac ROS Nvblox and Nav2. I use it to work on perception, mapping, and navigation in inspection scenes.</p><p class="zh" lang="zh-CN">在策略训练之外，我也维护 B2 + ARX 的 Isaac Sim 工作区，集成双目、激光雷达、腕部 RGB-D、运动策略，以及 Isaac ROS Nvblox 和 Nav2 所需的 ROS 2 接口，用于巡检场景中的感知、建图与导航。</p><p class="technology"><strong>Methods &amp; tools.</strong> Isaac Sim, Isaac ROS, ROS 2, ZED / Hesai sensor simulation, RGB-D, Nvblox TSDF/ESDF, and Nav2.</p></div>
-  </div>
-  <div class="media-grid "><figure><video controls playsinline preload="none" poster="media/web/isaac-sim-nav.jpg" aria-label="Navigation and perception in a reconstructed inspection environment."><source src="media/web/isaac-sim-nav.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/isaac-sim-nav.mp4">Open video</a>.</video><figcaption>Navigation and perception in a reconstructed inspection environment.</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/nav2-demo.jpg" aria-label="B2 + ARX simulation with mapping, route planning, and Nav2."><source src="media/web/nav2-demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/nav2-demo.mp4">Open video</a>.</video><figcaption>B2 + ARX simulation with mapping, route planning, and Nav2.</figcaption></figure></div>
 
-</article>
-<article class="project" id="landing">
-  <div class="project-intro">
-    <header><p class="project-label">04 / DingDong / QRLand · aerial robot learning</p><h3>Visual landing with an actuated gimbal</h3><div class="project-links"><span class="source-note">Research project · source not public</span></div></header>
-    <div><p>I am exploring how a quadrotor and its gimbal can learn to land together when visual measurements are delayed or the target leaves the camera view. The simulator combines measured aircraft parameters, an identified flight-control model, articulated camera joints, and touchdown contact. I use it to study the interaction between flight control, gaze direction, and landing behavior.</p><p class="zh" lang="zh-CN">我在研究无人机与云台如何协同完成视觉降落，关注量测延迟、目标离开视野和接地阶段。仿真结合实测机体参数、辨识得到的飞控模型、可动相机关节与接触动力学，用来分析机体控制、视线方向和降落行为之间的关系。</p><p class="technology"><strong>Methods &amp; tools.</strong> Isaac Lab, Newton/MJWarp, PyTorch, PPO/skrl, PX4-style control loops, system identification, and camera geometry.</p></div>
-  </div>
-  <div class="media-grid "><figure><video controls playsinline preload="none" poster="media/web/recent/landing-v4.jpg" aria-label="Joint aircraft and gimbal control · diagnostic replay"><source src="media/web/recent/landing-v4.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/landing-v4.mp4">Open video</a>.</video><figcaption>Joint aircraft and gimbal control · diagnostic replay</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="media/web/recent/flight-tasks.jpg" aria-label="Earlier flight-control experiments · four simulated tasks"><source src="media/web/recent/flight-tasks.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/flight-tasks.mp4">Open video</a>.</video><figcaption>Earlier flight-control experiments · four simulated tasks</figcaption></figure></div>
-  <p class="media-note">The landing clip is a static-platform simulation replay with delayed geometric detections. The four-task video shows earlier flight-control experiments.</p>
-</article>
-<article class="project" id="reconstruction">
-  <div class="project-intro">
-    <header><p class="project-label">05 / Geometry, Gaussian reconstruction, and simulation</p><h3>Scene reconstruction from RGB-D and phone video</h3><div class="project-links"><span class="source-note">Research project · source not public</span></div></header>
-    <div><p>I work on reconstructing indoor scenes from RealSense recordings and phone video. My pipeline covers camera poses, depth fusion, Gaussian reconstruction, and NuRec USDZ export for viewing in Isaac Sim. I compare recorded views with rendered results, while treating geometric reconstruction and appearance modeling as separate parts of the problem.</p><p class="zh" lang="zh-CN">我也在做 RealSense 录像与手机视频的室内场景重建，涵盖相机位姿、深度融合、高斯重建和 NuRec USDZ 导出，并在 Isaac Sim 中检查渲染。工作中分别检查几何与外观，对照真实拍摄画面评估结果。</p><p class="technology"><strong>Methods &amp; tools.</strong> D455 RGB-D, cuSFM, PyCOLMAP and bundle adjustment, nvblox TSDF, NVIDIA 3DGRUT / 3DGUT, NuRec USDZ, and Isaac Sim.</p></div>
-  </div>
-  <div class="media-grid "><figure><a class="image-link" href="media/web/recent/d455-mesh.jpg" target="_blank" rel="noreferrer" aria-label="Open full image: D455 capture · fused TSDF geometry and camera trajectory."><img src="media/web/recent/d455-mesh.jpg" alt="D455 capture · fused TSDF geometry and camera trajectory." width="1400" height="900" loading="lazy" decoding="async"></a><figcaption>D455 capture · fused TSDF geometry and camera trajectory.</figcaption></figure>
-<figure><a class="image-link" href="media/web/recent/d455-gaussians.jpg" target="_blank" rel="noreferrer" aria-label="Open full image: D455 capture · recorded RGB versus the exported Gaussian reconstruction."><img src="media/web/recent/d455-gaussians.jpg" alt="D455 capture · recorded RGB versus the exported Gaussian reconstruction." width="1280" height="1170" loading="lazy" decoding="async"></a><figcaption>D455 capture · recorded RGB versus the exported Gaussian reconstruction.</figcaption></figure>
-<figure><a class="image-link" href="media/web/recent/iphone-isaac.png" target="_blank" rel="noreferrer" aria-label="Open full image: iPhone laboratory capture · reconstructed scene rendered in Isaac Sim."><img src="media/web/recent/iphone-isaac.png" alt="iPhone laboratory capture · reconstructed scene rendered in Isaac Sim." width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>iPhone laboratory capture · reconstructed scene rendered in Isaac Sim.</figcaption></figure>
-<figure><a class="image-link" href="media/web/recent/iphone-comparison.jpg" target="_blank" rel="noreferrer" aria-label="Open full image: The same iPhone capture · held-out views versus reconstructed views."><img src="media/web/recent/iphone-comparison.jpg" alt="The same iPhone capture · held-out views versus reconstructed views." width="1600" height="1485" loading="lazy" decoding="async"></a><figcaption>The same iPhone capture · held-out views versus reconstructed views.</figcaption></figure></div>
-  <p class="media-note">D455 and iPhone results shown here come from separate captures and reconstructions. The monocular iPhone reconstruction has arbitrary scale.</p>
-</article>
-<article class="project" id="actuators">
-  <div class="project-intro">
-    <header><p class="project-label">06 / ARX R5 · real-to-sim modeling</p><h3>Identifying actuator dynamics from measured motion</h3><div class="project-links"><a href="https://github.com/wee733/arx-actuator-identification" target="_blank" rel="noreferrer">Code ↗</a></div></header>
-    <div><p>I identify simulation-equivalent actuator dynamics from ARX joint recordings. The model fits command delay, PD gains, friction, and target bias, then tests the result on held-out trajectories. A differentiable PyTorch model and Newton/MuJoCo replay let me compare fitted dynamics with measured motion and inspect where the model still falls short.</p><p class="zh" lang="zh-CN">我从 ARX 关节记录中辨识仿真等效的执行器动态，拟合命令延迟、PD 参数、摩擦和目标偏置，再用留出轨迹检验。结合 PyTorch 可微模型与 Newton/MuJoCo 回放，对比实测运动并定位模型偏差。</p><p class="technology"><strong>Methods &amp; tools.</strong> C++ and the ARX SDK/CAN interface for collection; Python, PyTorch, grey-box optimization, Newton, MuJoCo, and Warp for identification and replay.</p></div>
-  </div>
-  <div class="media-grid core-figure"><figure><a class="image-link" href="media/web/recent/actuator-result.png" target="_blank" rel="noreferrer" aria-label="Open full image: ARX J6 step test · measured motion, baseline, and identified-model replay."><img src="media/web/recent/actuator-result.png" alt="ARX J6 step test · measured motion, baseline, and identified-model replay." width="1272" height="542" loading="lazy" decoding="async"></a><figcaption>ARX J6 step test · measured motion, baseline, and identified-model replay.</figcaption></figure></div>
+    <!-- Flagship Projects -->
+    <section class="section-block" id="flagship">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-en="01 · Flagship Systems" data-zh="01 · 代表性核心项目">01 · Flagship Systems</div>
+          <h2 data-en="Selected Robotics &amp; Embodied AI Work" data-zh="核心机器人与具身智能系统">Selected Robotics &amp; Embodied AI Work</h2>
+        </div>
+        <p class="section-desc"
+           data-en="End-to-end projects combining physics modeling, policy learning, and physical or closed-loop verification."
+           data-zh="聚焦闭环验证与真机落地的四大主线，涵盖空中主动视觉、强接触操作、四足移动操作与 Real2Sim 重建。">
+          End-to-end projects combining physics modeling, policy learning, and physical or closed-loop verification.
+        </p>
+      </div>
 
-</article>
-<article class="project" id="flight-identification">
-  <div class="project-intro">
-    <header><p class="project-label">07 / PX4 · excitation, logging, and frequency response</p><h3>Frequency-sweep experiments for aircraft identification</h3><div class="project-links"><a href="https://github.com/wee733/Px4FrequencySweep" target="_blank" rel="noreferrer">Code ↗</a></div></header>
-    <div><p>I implemented a configurable frequency-sweep mode using the official PX4 ROS 2 interface. It supports linear and logarithmic chirps, reference holding, telemetry checks, and experiment logging. I use flight logs to examine gain, phase, and coherence before fitting the dynamics used by the simulator.</p><p class="zh" lang="zh-CN">我基于官方 PX4 ROS 2 接口实现可配置扫频模式，支持线性和对数扫频、参考位置保持、遥测检查与实验记录，再从飞行日志分析幅值、相位和相干性，为仿真中的动力学辨识提供依据。</p><p class="technology"><strong>Methods &amp; tools.</strong> C++, ROS 2, px4_ros2_interface_lib, trajectory setpoints, ULog, chirp excitation, and frequency-response analysis.</p></div>
-  </div>
-  <div class="media-grid core-figure"><figure><a class="image-link" href="media/web/recent/flight-identification-result.png" target="_blank" rel="noreferrer" aria-label="Open full image: Flight-test frequency response · roll, pitch, and yaw."><img src="media/web/recent/flight-identification-result.png" alt="Flight-test frequency response · roll, pitch, and yaw." width="2240" height="1440" loading="lazy" decoding="async"></a><figcaption>Flight-test frequency response · roll, pitch, and yaw.</figcaption></figure></div>
+      <nav class="quick-nav" aria-label="Jump to flagship project">
+        <a href="#qrland" data-en="01 · Agile Visual Landing (Real Hardware)" data-zh="01 · 无人机-云台协同视觉降落（真机）">01 · Agile Visual Landing (Real Hardware)</a>
+        <a href="#door-opening" data-en="02 · Contact-Rich Door Opening &amp; 3DGS" data-zh="02 · 强接触开门与 3DGS 数据闭环">02 · Contact-Rich Door Opening &amp; 3DGS</a>
+        <a href="#b2arx" data-en="03 · B2+ARX Whole-Body RL &amp; Sim2Real" data-zh="03 · B2+ARX 全身控制与真机部署">03 · B2+ARX Whole-Body RL &amp; Sim2Real</a>
+        <a href="#real2sim" data-en="04 · NuRec / 3DGUT Scene Reconstruction" data-zh="04 · NuRec / 3DGUT 场景重建">04 · NuRec / 3DGUT Scene Reconstruction</a>
+      </nav>
 
-</article>
-<article class="project" id="cad-to-sim">
-  <div class="project-intro">
-    <header><p class="project-label">08 / Articulated mechanisms and contact simulation</p><h3>From a CAD assembly to a simulated docking station</h3><div class="project-links"><span class="source-note">Research project · source not public</span></div></header>
-    <div><p>I turned a complete landing-station CAD assembly into a USD asset while preserving its geometry and mechanical structure. The simulation adds rigid bodies, collision shapes, and a closed-loop linkage: one driven rotor moves four passive centering bars. I use recorded PhysX states to inspect the closing motion and contact with a freely moving drone.</p><p class="zh" lang="zh-CN">我把完整停机平台 CAD 装配整理成 USD 资产，保留原始几何和机械结构，补充刚体、碰撞体与闭环连杆。一个驱动转子带动四路被动对中横杠，通过 PhysX 状态回放观察收拢过程及其与自由运动无人机的接触。</p><p class="technology"><strong>Methods &amp; tools.</strong> STEP, OpenUSD, Python, UsdPhysics, closed-loop articulation, convex collision geometry, and Isaac Sim / PhysX.</p></div>
-  </div>
-  <div class="media-grid three"><figure><video controls playsinline preload="none" poster="media/web/recent/station-closing.jpg" aria-label="Closing and holding · playback of recorded PhysX states"><source src="media/web/recent/station-closing.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/recent/station-closing.mp4">Open video</a>.</video><figcaption>Closing and holding · playback of recorded PhysX states</figcaption></figure>
-<figure><a class="image-link" href="media/web/recent/station-assembly.png" target="_blank" rel="noreferrer" aria-label="Open full image: The original assembly prepared for rigid-body simulation."><img src="media/web/recent/station-assembly.png" alt="The original assembly prepared for rigid-body simulation." width="1200" height="900" loading="lazy" decoding="async"></a><figcaption>The original assembly prepared for rigid-body simulation.</figcaption></figure>
-<figure><a class="image-link" href="media/web/recent/station-linkage.png" target="_blank" rel="noreferrer" aria-label="Open full image: Cutaway view of the rotor and centering linkages."><img src="media/web/recent/station-linkage.png" alt="Cutaway view of the rotor and centering linkages." width="1200" height="900" loading="lazy" decoding="async"></a><figcaption>Cutaway view of the rotor and centering linkages.</figcaption></figure></div>
+      <div class="project-list">
+        <!-- Project 01: QRLand (Double-blind safe: no manuscript title) -->
+        <article class="project-card" id="qrland">
+          <div class="project-top">
+            <div>
+              <div class="project-meta-row">
+                <span class="project-index">01 / AERIAL ROBOTICS &amp; ACTIVE VISION</span>
+                <span class="status-badge hw" data-en="Real Hardware Verified" data-zh="已真机飞行验证">Real Hardware Verified</span>
+              </div>
+              <h3 data-en="Coupled Quadrotor–Gimbal Agile Visual Landing on Dynamic Decks"
+                  data-zh="无人机与主动云台协同敏捷视觉降落系统">
+                Coupled Quadrotor–Gimbal Agile Visual Landing on Dynamic Decks
+              </h3>
+              <div class="project-links">
+                <a class="link-chip" href="https://github.com/wee733/c20d-ros2-driver" target="_blank" rel="noreferrer" data-en="C-20D Gimbal Driver ↗" data-zh="C-20D 云台驱动 ↗">C-20D Gimbal Driver ↗</a>
+                <a class="link-chip" href="https://github.com/wee733/isaac-ros-apriltag-pipeline" target="_blank" rel="noreferrer" data-en="AprilTag Pipeline ↗" data-zh="AprilTag 感知管线 ↗">AprilTag Pipeline ↗</a>
+                <a class="link-chip" href="https://github.com/wee733/isaac-ros-imx219-camera" target="_blank" rel="noreferrer" data-en="CUDA CSI Camera ↗" data-zh="CUDA 相机驱动 ↗">CUDA CSI Camera ↗</a>
+                <span class="link-chip muted" data-en="Policy code under review" data-zh="策略代码审稿保护中">Policy code under review</span>
+              </div>
+            </div>
 
-</article>
-      <aside class="other-work"><h3>Also working on</h3><p><a href="https://github.com/wee733/Arx_GROOT" target="_blank" rel="noreferrer">ARX / GR00T</a> — data conversion, dual-camera observations, and custom-embodiment interfaces for GR00T N1.7, with LeRobot-format data and Isaac Lab Mimic. The current work prepares the data and training pipeline for ARX adaptation.</p></aside>
+            <div>
+              <p class="project-summary"
+                 data-en="Aggressive quadrotor braking tilts the airframe and pushes targets out of a body-fixed camera's field of view right when visual feedback is needed most. I built an end-to-end active-vision RL and hardware system that jointly commands 3D flight maneuvers and two-axis gimbal pointing using only onboard sensing — bridging system-identified closed-loop dynamics to physical landings on static, tilted, and moving UGV decks."
+                 data-zh="四旋翼在高速追击与急刹时会剧烈俯仰，导致固联相机在最需要视觉纠偏的近场阶段丢失目标。我搭建了基于纯机载感知的“机体机动 + 二轴云台视线”联合强化学习与真机飞行系统：融合实测辨识飞控动力学、曝光对齐运动估计与非对称策略优化，实现从仿真到静态靶、-14° 倾斜坡面及移动无人车甲板的真机精准着陆。">
+                Aggressive quadrotor braking tilts the airframe and pushes targets out of a body-fixed camera's field of view right when visual feedback is needed most. I built an end-to-end active-vision RL and hardware system that jointly commands 3D flight maneuvers and two-axis gimbal pointing using only onboard sensing — bridging system-identified closed-loop dynamics to physical landings on static, tilted, and moving UGV decks.
+              </p>
+              <ul class="highlights-list">
+                <li data-html data-en="<strong>89.1% strict landing success</strong> across a 256-episode dynamic tilted-deck benchmark (vs. <strong>42.6%</strong> predictive MPC and <strong>20.7%</strong> perception-aware optimization)."
+                    data-zh="<strong>89.1% 严格降落成功率</strong>（256 回合动态倾斜甲板基准，对比预测 MPC <strong>42.6%</strong> 与感知规划优化 <strong>20.7%</strong>）。">
+                  <strong>89.1% strict landing success</strong> across a 256-episode dynamic tilted-deck benchmark (vs. <strong>42.6%</strong> predictive MPC and <strong>20.7%</strong> perception-aware optimization).
+                </li>
+                <li data-html data-en="<strong>Real-world flight validation:</strong> 6/6 consecutive static-pad touchdowns down to <strong>3.2 cm</strong> error, plus physical landings on stationary and moving <strong>−14° inclined UGV decks</strong>."
+                    data-zh="<strong>真机飞行验证：</strong>静态靶连续 <strong>6/6 成功</strong>（最低落点误差 <strong>3.2 cm</strong>），并完成静止与移动 <strong>−14° 倾斜无人车甲板</strong>实机降落。">
+                  <strong>Real-world flight validation:</strong> 6/6 consecutive static-pad touchdowns down to <strong>3.2 cm</strong> error, plus physical landings on stationary and moving <strong>−14° inclined UGV decks</strong>.
+                </li>
+                <li data-html data-en="<strong>Full onboard edge stack:</strong> Jetson Orin NX + JetPack 7, zero-copy CUDA IMX219 &amp; nested multi-scale AprilTag pipeline, 100 Hz C++17 C-20D gimbal serial driver, and PX4 closed-loop identification."
+                    data-zh="<strong>全栈机载软件自研：</strong>Jetson Orin NX (JetPack 7) 零拷贝 CUDA IMX219 与嵌套多尺度 AprilTag 感知、100 Hz C++17 云台串口驱动与 PX4 扫频辨识。">
+                  <strong>Full onboard edge stack:</strong> Jetson Orin NX + JetPack 7, zero-copy CUDA IMX219 &amp; nested multi-scale AprilTag pipeline, 100 Hz C++17 C-20D gimbal serial driver, and PX4 closed-loop identification.
+                </li>
+              </ul>
+              <div class="stack-row">
+                <span class="tech-tag">Isaac Lab</span>
+                <span class="tech-tag">Newton / MJWarp</span>
+                <span class="tech-tag">Asymmetric PPO</span>
+                <span class="tech-tag">PX4</span>
+                <span class="tech-tag">Jetson Orin NX</span>
+                <span class="tech-tag">Isaac ROS 5</span>
+                <span class="tech-tag">C++17</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-stack">
+            <div class="media-grid">
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 video-shell">
+                  <span class="media-badge" data-en="REAL FLIGHT · 1×" data-zh="真机实拍 · 1× 原速">REAL FLIGHT · 1×</span>
+                  <video controls playsinline preload="none" poster="media/web/v2/qr-moving-ugv.jpg"
+                         data-aria-en="Real quadrotor tracking and landing on a moving inclined UGV deck"
+                         data-aria-zh="真机四旋翼追踪并降落于移动倾斜无人车甲板"
+                         aria-label="Real quadrotor tracking and landing on a moving inclined UGV deck">
+                    <source src="media/web/v2/qr-moving-ugv.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="Real-world tracking and touchdown on a moving −14° inclined UGV deck (1× real-time)."
+                            data-zh="真机追踪并降落于移动 −14° 倾斜无人车甲板（1× 原速实拍）。">
+                  Real-world tracking and touchdown on a moving −14° inclined UGV deck (1× real-time).
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 video-shell">
+                  <span class="media-badge" data-en="REAL FLIGHT · 1×" data-zh="真机实拍 · 1× 原速">REAL FLIGHT · 1×</span>
+                  <video controls playsinline preload="none" poster="media/web/v2/qr-static-pad.jpg"
+                         data-aria-en="Real quadrotor agile approach and precision landing onto nested AprilTag pad"
+                         data-aria-zh="真机四旋翼敏捷进近并精准降落至嵌套 AprilTag 靶标"
+                         aria-label="Real quadrotor agile approach and precision landing onto nested AprilTag pad">
+                    <source src="media/web/v2/qr-static-pad.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="Close-up real-world agile approach and precision touchdown on the static nested AprilTag pad (1× real-time)."
+                            data-zh="真机敏捷进近与精准接地近景实拍（静态嵌套 AprilTag 靶，6/6 连中最低 3.2 cm）。">
+                  Close-up real-world agile approach and precision touchdown on the static nested AprilTag pad (1× real-time).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="media-grid three">
+              <figure class="media-item">
+                <div class="media-frame ratio-fig">
+                  <button type="button" class="zoom-trigger" data-full="media/web/v2/qr-traj-gimbal.jpg">
+                    <img src="media/web/v2/qr-traj-gimbal.jpg" alt="Stroboscopic real flight path with active-gimbal field-of-view cones and onboard camera keyframes" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+                <figcaption data-en="Stroboscopic real trajectory with active-gimbal FoV frustums and synchronized onboard keyframes."
+                            data-zh="实拍频闪轨迹、主动云台视锥角变化与同步机载相机关键帧。">
+                  Stroboscopic real trajectory with active-gimbal FoV frustums and synchronized onboard keyframes.
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-fig">
+                  <button type="button" class="zoom-trigger" data-full="media/web/v2/qr-traj-5trials.jpg">
+                    <img src="media/web/v2/qr-traj-5trials.jpg" alt="Overlay of five real-world agile visual landing trajectories" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+                <figcaption data-en="Overlay of five real-world curved approach trajectories extracted from fixed-camera footage."
+                            data-zh="固定机位实拍提取的 5 航次弯曲敏捷进近轨迹叠加可视化。">
+                  Overlay of five real-world curved approach trajectories extracted from fixed-camera footage.
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-fig">
+                  <button type="button" class="zoom-trigger" data-full="media/web/v2/qr-hardware.jpg">
+                    <img src="media/web/v2/qr-hardware.jpg" alt="Custom quadrotor platform, active C-20D and C-20T gimbals, and mobile inclined UGV deck" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+                <figcaption data-en="Hardware testbed: quadrotor with Jetson Orin NX &amp; C-20D 2-DoF gimbal, plus −14° mobile landing deck."
+                            data-zh="硬件平台总览：Orin NX + C-20D 二轴云台四旋翼与 −14° 倾斜移动无人车甲板。">
+                  Hardware testbed: quadrotor with Jetson Orin NX &amp; C-20D 2-DoF gimbal, plus −14° mobile landing deck.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02: ARX R5A Contact-Rich Door Opening & 3DGS Data Factory -->
+        <article class="project-card" id="door-opening">
+          <div class="project-top">
+            <div>
+              <div class="project-meta-row">
+                <span class="project-index">02 / EMBODIED MANIPULATION &amp; DATA FACTORY</span>
+                <span class="status-badge sim" data-en="Closed-Loop Policy Verified" data-zh="策略闭环验证">Closed-Loop Policy Verified</span>
+              </div>
+              <h3 data-en="Contact-Rich Door Opening: 3DGS Arena, AutoData SkillGen &amp; Closed-Loop ACT"
+                  data-zh="强接触旋钮开门：3DGS 高斯场馆数据工厂与 ACT 闭环策略">
+                Contact-Rich Door Opening: 3DGS Arena, AutoData SkillGen &amp; Closed-Loop ACT
+              </h3>
+              <div class="project-links">
+                <a class="link-chip" href="https://github.com/wee733/arx-r5-isaac-sim" target="_blank" rel="noreferrer" data-en="Sim &amp; Policy Repo ↗" data-zh="仿真与策略仓库 ↗">Sim &amp; Policy Repo ↗</a>
+                <a class="link-chip" href="https://github.com/wee733/Isaac_Ros_CuMotion_ArxR5a" target="_blank" rel="noreferrer" data-en="ROS 2 / cuMotion ↗" data-zh="ROS 2 / cuMotion ↗">ROS 2 / cuMotion ↗</a>
+                <a class="link-chip" href="https://github.com/wee733/Arx_GROOT" target="_blank" rel="noreferrer" data-en="ARX / GR00T ↗" data-zh="ARX / GR00T ↗">ARX / GR00T ↗</a>
+              </div>
+            </div>
+
+            <div>
+              <p class="project-summary"
+                 data-en="Opening a latched knob door demands millimeter-accurate grasp alignment, sustained torque under load, and coordinated arc pulling. I built a replay-qualified embodied data and policy loop in Isaac Sim 6.1 (120 Hz PhysX, 30 Hz dual-camera control) combining Soft-Forked NVIDIA AutoData SkillGen, shared cuRobo planning pools, 24-station 3DGS venue rendering, online Sim-DAgger loaded takeover, and ACT / GR00T N1.7 policy training."
+                 data-zh="旋钮锁舌门开启对毫米级抓取对准、带载持续扭转与圆弧拉门耦合有极高要求。我在 Isaac Sim 6.1（120 Hz 物理 / 30 Hz 双路视觉）上主导搭建了单真相源具身数据与策略闭环：涵盖 Soft Fork NVIDIA AutoData SkillGen、共享 cuRobo 规划池、24 工位 3DGS 实景场馆并行渲染、在线带载 Sim-DAgger 纠偏，以及 ACT / GR00T N1.7 策略训练与 PolicyRPC 闭环评测。">
+                Opening a latched knob door demands millimeter-accurate grasp alignment, sustained torque under load, and coordinated arc pulling. I built a replay-qualified embodied data and policy loop in Isaac Sim 6.1 (120 Hz PhysX, 30 Hz dual-camera control) combining Soft-Forked NVIDIA AutoData SkillGen, shared cuRobo planning pools, 24-station 3DGS venue rendering, online Sim-DAgger loaded takeover, and ACT / GR00T N1.7 policy training.
+              </p>
+              <ul class="highlights-list">
+                <li data-html data-en="<strong>8/10 (80%) strict closed-loop door opening</strong> on held-out unseen randomized stations (4/5 nominal) with ACT using chunk-relative delta actions and an independent binary gripper head (door ≥ 30° held ≥ 0.5 s)."
+                    data-zh="<strong>未见随机站位 8/10（80%）严格闭环开门</strong>（标称位 4/5）：将 ACT 改造为相对块首增量动作与独立二档夹爪分类头，门板打开 ≥30° 并稳定保持 ≥0.5 s。">
+                  <strong>8/10 (80%) strict closed-loop door opening</strong> on held-out unseen randomized stations (4/5 nominal) with ACT using chunk-relative delta actions and an independent binary gripper head (door ≥ 30° held ≥ 0.5 s).
+                </li>
+                <li data-html data-en="<strong>Replay-qualified synthetic data factory:</strong> Soft-forked AutoData + shared cuRobo planner pool with 120 Hz independent replay auditing, producing cross-station trajectories with <strong>0 N</strong> arm body collisions."
+                    data-zh="<strong>120 Hz 独立回放准入数据工厂：</strong>Soft Fork AutoData 修复上游错索引并实现多工位共享 cuRobo 规划池，跨站位轨迹严格满足零臂体碰撞与限速约束。">
+                  <strong>Replay-qualified synthetic data factory:</strong> Soft-forked AutoData + shared cuRobo planner pool with 120 Hz independent replay auditing, producing cross-station trajectories with <strong>0 N</strong> arm body collisions.
+                </li>
+                <li data-html data-en="<strong>24-station 3DGS venue &amp; Sim-DAgger:</strong> Registered real Beihang flight-hall 3DGS (<strong>0.57 px</strong> median reprojection error, 56/56 views) for parallel B2+ARX data generation, plus online loaded-stall takeover."
+                    data-zh="<strong>24 工位 3DGS 场馆与 Sim-DAgger：</strong>完成无人院实景高斯场馆配准（中位重投影误差 <strong>0.57 px</strong>，56/56 视角通过），支持 24 机并行仿真与带载失速在线专家接管。">
+                  <strong>24-station 3DGS venue &amp; Sim-DAgger:</strong> Registered real Beihang flight-hall 3DGS (<strong>0.57 px</strong> median reprojection error, 56/56 views) for parallel B2+ARX data generation, plus online loaded-stall takeover.
+                </li>
+              </ul>
+              <div class="stack-row">
+                <span class="tech-tag">Isaac Sim 6.1</span>
+                <span class="tech-tag">AutoData / SkillGen</span>
+                <span class="tech-tag">cuRobo</span>
+                <span class="tech-tag">LeRobot ACT</span>
+                <span class="tech-tag">GR00T N1.7</span>
+                <span class="tech-tag">3DGS Arena</span>
+                <span class="tech-tag">PolicyRPC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-stack">
+            <!-- Full-width native 1280x480 dual-camera ACT closed-loop video (zero letterboxing!) -->
+            <figure class="media-item">
+              <div class="media-frame ratio-dual video-shell">
+                <span class="media-badge" data-en="CLOSED-LOOP ACT · UNSEEN STATIONS · 1×" data-zh="ACT 闭环策略 · 未见站位 · 1× 原速">CLOSED-LOOP ACT · UNSEEN STATIONS · 1×</span>
+                <video controls playsinline preload="none" poster="media/web/v2/arx-act-unseen.jpg"
+                       data-aria-en="Closed-loop ACT policy opening physical knob door across two unseen randomized stations with wrist and overview cameras"
+                       data-aria-zh="ACT 策略在两个未见随机站位下的腕部与全景双视角闭环开门实录"
+                       aria-label="Closed-loop ACT policy opening physical knob door across two unseen randomized stations with wrist and overview cameras">
+                  <source src="media/web/v2/arx-act-unseen.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay" aria-hidden="true">
+                  <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                </div>
+              </div>
+              <figcaption data-en="Two consecutive held-out unseen-station closed-loop ACT rollouts (wrist camera left, overview camera right · 34.0° &amp; 33.1° final hinge opening · 1× real-time)."
+                          data-zh="两个未见随机站位下的连续 ACT 闭环开门评测（左：腕部相机，右：外视全景 · 终态铰链角 34.0° 与 33.1° · 1× 原速）。">
+                Two consecutive held-out unseen-station closed-loop ACT rollouts (wrist camera left, overview camera right · 34.0° &amp; 33.1° final hinge opening · 1× real-time).
+              </figcaption>
+            </figure>
+
+            <div class="media-grid three">
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 video-shell">
+                  <span class="media-badge" data-en="24-ENV 3DGS · 2.5×" data-zh="24 工位 3DGS · 2.5×">24-ENV 3DGS · 2.5×</span>
+                  <video controls playsinline preload="none" poster="media/web/v2/gs-arena-24.jpg"
+                         data-aria-en="24 parallel B2+ARX door-opening stations running inside a 3D Gaussian Splatting reconstructed arena"
+                         data-aria-zh="24 台 B2+ARX 在 3D 高斯重建无人院场馆内并行开门仿真"
+                         aria-label="24 parallel B2+ARX door-opening stations running inside a 3D Gaussian Splatting reconstructed arena">
+                    <source src="media/web/v2/gs-arena-24.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="24 parallel B2+ARX workstations running inside the 3DGS reconstructed arena (2.5× speed)."
+                            data-zh="24 工位 B2+ARX 在 3DGS 重建无人院实景场馆中并行仿真（2.5× 加速）。">
+                  24 parallel B2+ARX workstations running inside the 3DGS reconstructed arena (2.5× speed).
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 video-shell">
+                  <span class="media-badge" data-en="AUTODATA 3DGS · 2.5×" data-zh="AutoData 开门 · 2.5×">AUTODATA 3DGS · 2.5×</span>
+                  <video controls playsinline preload="none" poster="media/web/v2/arx-autodata-3dgs.jpg"
+                         data-aria-en="Close-up of B2+ARX opening a knob door with AutoData inside the 3DGS scene"
+                         data-aria-zh="B2+ARX 在高斯场馆内通过 AutoData 完成旋钮开门近景"
+                         aria-label="Close-up of B2+ARX opening a knob door with AutoData inside the 3DGS scene">
+                    <source src="media/web/v2/arx-autodata-3dgs.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="Close-up B2+ARX AutoData trajectory executing knob grasp, latch unlock, and arc pull in 3DGS."
+                            data-zh="B2+ARX 在 3DGS 场景中执行旋钮抓取、解锁与拉门的 AutoData 示范轨迹。">
+                  Close-up B2+ARX AutoData trajectory executing knob grasp, latch unlock, and arc pull in 3DGS.
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 cover">
+                  <button type="button" class="zoom-trigger" data-full="media/web/v2/arx-arena-overview.jpg">
+                    <img src="media/web/v2/arx-arena-overview.jpg" alt="Overview of 24-station 3D Gaussian Splatting arena layout in Isaac Sim" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+                <figcaption data-en="Full layout of the 24-station 3DGS arena calibrated for photorealistic synthetic data collection."
+                            data-zh="24 工位高斯重建场馆全景布局，用于面向真实外观域的合成数据采集。">
+                  Full layout of the 24-station 3DGS arena calibrated for photorealistic synthetic data collection.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03: B2ARX Whole-Body Control & Autonomous Inspection -->
+        <article class="project-card" id="b2arx">
+          <div class="project-top">
+            <div>
+              <div class="project-meta-row">
+                <span class="project-index">03 / LEGGED MOBILE MANIPULATION</span>
+                <span class="status-badge hw" data-en="Real Hardware Verified" data-zh="已真机部署验证">Real Hardware Verified</span>
+              </div>
+              <h3 data-en="Whole-Body RL, Sim2Sim2Real &amp; Inspection on Unitree B2 + ARX R5A"
+                  data-zh="Unitree B2 + ARX R5A 全身强化学习、Sim2Sim2Real 与自主巡检">
+                Whole-Body RL, Sim2Sim2Real &amp; Inspection on Unitree B2 + ARX R5A
+              </h3>
+              <div class="project-links">
+                <a class="link-chip" href="https://github.com/wee733/B2Arx_Isaac_Sim" target="_blank" rel="noreferrer" data-en="Isaac Sim / Nav2 Workspace ↗" data-zh="Isaac Sim / Nav2 工作区 ↗">Isaac Sim / Nav2 Workspace ↗</a>
+                <span class="link-chip muted" data-en="RL &amp; C++ runtime private" data-zh="RL 训练与真机 C++ 仓库私有">RL &amp; C++ runtime private</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="project-summary"
+                 data-en="I designed an 18-DoF whole-body locomotion and end-effector reaching pipeline for a Unitree B2 quadruped carrying an ARX R5A manipulator — spanning Isaac Lab 3.0 / Newton-MJWarp training, a contract-locked MuJoCo + C++ ONNX deployment stack, odometry-guided real-world drift correction, and an Isaac Sim perception &amp; Nav2 inspection workspace."
+                 data-zh="面向 Unitree B2 四足机器人与 ARX R5A 机械臂构成的 18 自由度移动操作平台，我打通了从 Isaac Lab 3.0 / Newton-MJWarp 全身强化学习训练、统一 ONNX 契约的 MuJoCo Sim2Sim 与 C++ 真机运行时，到里程计指令纠偏与 Nvblox / Nav2 自主巡检的全栈系统。">
+                I designed an 18-DoF whole-body locomotion and end-effector reaching pipeline for a Unitree B2 quadruped carrying an ARX R5A manipulator — spanning Isaac Lab 3.0 / Newton-MJWarp training, a contract-locked MuJoCo + C++ ONNX deployment stack, odometry-guided real-world drift correction, and an Isaac Sim perception &amp; Nav2 inspection workspace.
+              </p>
+              <ul class="highlights-list">
+                <li data-html data-en="<strong>Unified Sim2Sim2Real contract:</strong> Single <code>policy_full.onnx + deploy.yaml</code> bundle drives both the MuJoCo staging rig and the onboard C++ Unitree/ARX FSM (<code>Passive → FixStand → ArmPreAlign → ArmLoco</code>) with 200 Hz arm EMA."
+                    data-zh="<strong>统一 Sim2Sim2Real 部署契约：</strong>同一份 <code>policy_full.onnx + deploy.yaml</code> 驱动本地 MuJoCo 演练台与真机 C++ 状态机（<code>Passive → FixStand → ArmPreAlign → ArmLoco</code>）及 200 Hz 臂部平滑控制。">
+                  <strong>Unified Sim2Sim2Real contract:</strong> Single <code>policy_full.onnx + deploy.yaml</code> bundle drives both the MuJoCo staging rig and the onboard C++ Unitree/ARX FSM (<code>Passive → FixStand → ArmPreAlign → ArmLoco</code>) with 200 Hz arm EMA.
+                </li>
+                <li data-html data-en="<strong>Zero-retraining real corridor drift fix:</strong> Policy-agnostic FAST-LIVO2 command-space corrector cuts real-world right-extreme corridor drift from <strong>5.18 m to 0.15 m</strong> over 25 m (<strong>97% reduction</strong>)."
+                    data-zh="<strong>免重训真机走廊漂移抑制：</strong>利用 FAST-LIVO2 位姿在冻结策略外层构造指令空间纠偏层，将 25 m 真机走廊最大横向漂移从 <strong>5.18 m 降至 0.15 m</strong>（降幅 <strong>97%</strong>）。">
+                  <strong>Zero-retraining real corridor drift fix:</strong> Policy-agnostic FAST-LIVO2 command-space corrector cuts real-world right-extreme corridor drift from <strong>5.18 m to 0.15 m</strong> over 25 m (<strong>97% reduction</strong>).
+                </li>
+                <li data-html data-en="<strong>Perception &amp; navigation workspace:</strong> Open-source <code>B2Arx_Isaac_Sim</code> integrates ZED stereo, Hesai LiDAR, wrist RGB-D, Isaac ROS Nvblox TSDF/ESDF, and Nav2 in reconstructed inspection scenes."
+                    data-zh="<strong>感知建图与巡检工作区：</strong>开源 <code>B2Arx_Isaac_Sim</code> 集成 ZED 双目、禾赛激光雷达、腕部 RGB-D、Isaac ROS Nvblox TSDF/ESDF 与 Nav2 自主导航。">
+                  <strong>Perception &amp; navigation workspace:</strong> Open-source <code>B2Arx_Isaac_Sim</code> integrates ZED stereo, Hesai LiDAR, wrist RGB-D, Isaac ROS Nvblox TSDF/ESDF, and Nav2 in reconstructed inspection scenes.
+                </li>
+              </ul>
+              <div class="stack-row">
+                <span class="tech-tag">Isaac Lab 3.0</span>
+                <span class="tech-tag">RSL-RL</span>
+                <span class="tech-tag">Newton / MJWarp</span>
+                <span class="tech-tag">MuJoCo</span>
+                <span class="tech-tag">ONNX Runtime</span>
+                <span class="tech-tag">C++ Real FSM</span>
+                <span class="tech-tag">Nvblox &amp; Nav2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-stack">
+            <div class="media-grid">
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 video-shell">
+                  <span class="media-badge" data-en="SIM2SIM2REAL · HARDWARE" data-zh="真机 + MuJoCo + Isaac Lab">SIM2SIM2REAL · HARDWARE</span>
+                  <video controls playsinline preload="none" poster="media/web/b2arx-sim2real.jpg"
+                         data-aria-en="Unitree B2 + ARX R5A whole-body RL across Isaac Lab, MuJoCo, and real robot hardware"
+                         data-aria-zh="Unitree B2 + ARX R5A 在 Isaac Lab、MuJoCo 与物理真机上的全身控制演示"
+                         aria-label="Unitree B2 + ARX R5A whole-body RL across Isaac Lab, MuJoCo, and real robot hardware">
+                    <source src="media/web/b2arx-sim2real.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="End-to-end whole-body control transfer: Isaac Lab training, MuJoCo verification, and physical Unitree B2 + ARX R5A deployment."
+                            data-zh="端到端全身控制迁移：Isaac Lab 训练、MuJoCo 演练台验证与 Unitree B2 + ARX R5A 真机部署。">
+                  End-to-end whole-body control transfer: Isaac Lab training, MuJoCo verification, and physical Unitree B2 + ARX R5A deployment.
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 video-shell">
+                  <span class="media-badge" data-en="NEWTON · STUDENT · 2.5×" data-zh="Newton 学生策略 · 2.5×">NEWTON · STUDENT · 2.5×</span>
+                  <video controls playsinline preload="none" poster="media/web/recent/b2-student.jpg"
+                         data-aria-en="Teacher-student whole-body reaching policy replay in Newton"
+                         data-aria-zh="Newton 仿真中的教师-学生全身到达策略回放"
+                         aria-label="Teacher-student whole-body reaching policy replay in Newton">
+                    <source src="media/web/recent/b2-student.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="Teacher–student observation-history whole-body reaching policy replayed in Newton/MJWarp (high target · 2.5× speed)."
+                            data-zh="基于历史观测蒸馏的教师—学生全身到达策略在 Newton/MJWarp 中的高目标回放（2.5× 加速）。">
+                  Teacher–student observation-history whole-body reaching policy replayed in Newton/MJWarp (high target · 2.5× speed).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="media-grid three">
+              <figure class="media-item">
+                <div class="media-frame ratio-fig video-shell">
+                  <span class="media-badge" data-en="NVBLOX + NAV2" data-zh="Nvblox + Nav2 巡检">NVBLOX + NAV2</span>
+                  <video controls playsinline preload="none" poster="media/web/isaac-sim-nav.jpg"
+                         data-aria-en="B2+ARX perception, Nvblox mapping, and Nav2 navigation in a reconstructed inspection environment"
+                         data-aria-zh="B2+ARX 在重建巡检场馆中的感知、Nvblox 建图与 Nav2 导航"
+                         aria-label="B2+ARX perception, Nvblox mapping, and Nav2 navigation in a reconstructed inspection environment">
+                    <source src="media/web/isaac-sim-nav.mp4" type="video/mp4">
+                  </video>
+                  <div class="video-overlay" aria-hidden="true">
+                    <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                  </div>
+                </div>
+                <figcaption data-en="Isaac Sim perception, Nvblox TSDF/ESDF mapping, and Nav2 navigation in a reconstructed scene."
+                            data-zh="重建场馆内的 Isaac Sim 多传感器仿真、Nvblox 建图与 Nav2 自主导航。">
+                  Isaac Sim perception, Nvblox TSDF/ESDF mapping, and Nav2 navigation in a reconstructed scene.
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-fig cover">
+                  <button type="button" class="zoom-trigger" data-full="media/web/v2/b2arx-hardware.jpg">
+                    <img src="media/web/v2/b2arx-hardware.jpg" alt="Physical Unitree B2 quadruped integrated with ARX R5A arm and onboard sensors" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+                <figcaption data-en="Physical Unitree B2 + ARX R5A mobile manipulation hardware platform."
+                            data-zh="Unitree B2 四足平台搭载 ARX R5A 机械臂与机载传感器实机。">
+                  Physical Unitree B2 + ARX R5A mobile manipulation hardware platform.
+                </figcaption>
+              </figure>
+
+              <figure class="media-item">
+                <div class="media-frame ratio-fig">
+                  <button type="button" class="zoom-trigger" data-full="media/web/recent/b2-workspace-crop.jpg">
+                    <img src="media/web/recent/b2-workspace-crop.jpg" alt="Reachable workspace comparison between nominal arm and whole-body RL extension" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+                <figcaption data-en="Reachable workspace expansion: nominal arm region (blue) vs. coupled whole-body reach (orange)."
+                            data-zh="可达工作空间扩展对比：纯机械臂标称范围（蓝）vs. 腿臂协同全身扩展范围（橙）。">
+                  Reachable workspace expansion: nominal arm region (blue) vs. coupled whole-body reach (orange).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04: Real2Sim NuRec / 3DGUT Scene Reconstruction -->
+        <article class="project-card" id="real2sim">
+          <div class="project-top">
+            <div>
+              <div class="project-meta-row">
+                <span class="project-index">04 / REAL2SIM &amp; NEURAL RENDERING</span>
+                <span class="status-badge sim" data-en="Feeds Isaac Sim Policies" data-zh="驱动 Isaac Sim 闭环仿真">Feeds Isaac Sim Policies</span>
+              </div>
+              <h3 data-en="Real2Sim Indoor Scene Reconstruction with NuRec &amp; 3DGUT"
+                  data-zh="面向仿真的室内场景 Real2Sim 重建（NuRec / 3DGUT）">
+                Real2Sim Indoor Scene Reconstruction with NuRec &amp; 3DGUT
+              </h3>
+              <div class="project-links">
+                <span class="link-chip muted" data-en="Research pipeline · private repo" data-zh="研究管线 · 私有仓库">Research pipeline · private repo</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="project-summary"
+                 data-en="To close the visual sim-to-real gap for mobile manipulation and navigation, I built reproducible Real2Sim reconstruction pipelines from both metric RealSense D455 RGB-D recordings and monocular iPhone captures — decoupling geometric mesh fidelity from Gaussian appearance modeling and exporting verified NuRec USDZ assets directly into Isaac Sim."
+                 data-zh="为缩小移动操作与导航中的视觉域差，我面向 RealSense D455 RGB-D 录像与单目 iPhone 视频分别构建了可复现的 Real2Sim 场景重建管线：解耦几何网格重建与高斯外观建模，评估留出视角保真度，并直接导出 NuRec USDZ 资产供 Isaac Sim 实时渲染与策略数据生成使用。">
+                To close the visual sim-to-real gap for mobile manipulation and navigation, I built reproducible Real2Sim reconstruction pipelines from both metric RealSense D455 RGB-D recordings and monocular iPhone captures — decoupling geometric mesh fidelity from Gaussian appearance modeling and exporting verified NuRec USDZ assets directly into Isaac Sim.
+              </p>
+              <ul class="highlights-list">
+                <li data-html data-en="<strong>Geometry + appearance decoupled:</strong> cuSFM / PyCOLMAP bundle adjustment and nvblox TSDF mesh fusion paired with NVIDIA 3DGRUT / 3DGUT &amp; PPISP exposure modeling."
+                    data-zh="<strong>几何与外观解耦验证：</strong>基于 cuSFM / PyCOLMAP 光束平差与 nvblox TSDF 融合获取碰撞几何，结合 NVIDIA 3DGRUT / 3DGUT 与 PPISP 曝光补偿建模高保真外观。">
+                  <strong>Geometry + appearance decoupled:</strong> cuSFM / PyCOLMAP bundle adjustment and nvblox TSDF mesh fusion paired with NVIDIA 3DGRUT / 3DGUT &amp; PPISP exposure modeling.
+                </li>
+                <li data-html data-en="<strong>Downstream simulation ready:</strong> Exported NuRec USDZ scenes run live inside Isaac Sim to power the 24-station door-opening arena and B2+ARX navigation trials."
+                    data-zh="<strong>直接服务下游策略与导航：</strong>导出的 NuRec USDZ 资产直接在 Isaac Sim 中实时渲染，支撑前述 24 工位开门数据工厂与 B2+ARX 自主巡检仿真。">
+                  <strong>Downstream simulation ready:</strong> Exported NuRec USDZ scenes run live inside Isaac Sim to power the 24-station door-opening arena and B2+ARX navigation trials.
+                </li>
+              </ul>
+              <div class="stack-row">
+                <span class="tech-tag">NVIDIA 3DGUT</span>
+                <span class="tech-tag">NuRec USDZ</span>
+                <span class="tech-tag">cuSFM / PyCOLMAP</span>
+                <span class="tech-tag">nvblox TSDF</span>
+                <span class="tech-tag">PPISP</span>
+                <span class="tech-tag">Isaac Sim</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-item">
+              <div class="media-frame ratio-fig cover">
+                <button type="button" class="zoom-trigger" data-full="media/web/recent/iphone-isaac.png">
+                  <img src="media/web/recent/iphone-isaac.png" alt="Reconstructed laboratory scene rendered live in Isaac Sim" loading="lazy" decoding="async">
+                  <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                </button>
+              </div>
+              <figcaption data-en="Exported NuRec USDZ scene rendered live inside Isaac Sim."
+                          data-zh="导出的 NuRec USDZ 实验室场景在 Isaac Sim 中的实时渲染效果。">
+                Exported NuRec USDZ scene rendered live inside Isaac Sim.
+              </figcaption>
+            </figure>
+
+            <figure class="media-item">
+              <div class="media-frame ratio-fig">
+                <button type="button" class="zoom-trigger" data-full="media/web/v2/nurec-iphone-nht.jpg">
+                  <img src="media/web/v2/nurec-iphone-nht.jpg" alt="Monocular iPhone held-out views versus 3DGUT reconstructed views" loading="lazy" decoding="async">
+                  <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                </button>
+              </div>
+              <figcaption data-en="Monocular capture: held-out real views versus 3DGUT novel-view renderings."
+                          data-zh="单目视频重建：留出真实视角与 3DGUT 渲染结果逐视角对比。">
+                Monocular capture: held-out real views versus 3DGUT novel-view renderings.
+              </figcaption>
+            </figure>
+
+            <figure class="media-item">
+              <div class="media-frame ratio-fig cover">
+                <button type="button" class="zoom-trigger" data-full="media/web/recent/d455-mesh.jpg">
+                  <img src="media/web/recent/d455-mesh.jpg" alt="RealSense D455 fused TSDF mesh and camera trajectory" loading="lazy" decoding="async">
+                  <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                </button>
+              </div>
+              <figcaption data-en="Metric RealSense D455 capture: fused nvblox TSDF collision geometry and camera trajectory."
+                          data-zh="RealSense D455 尺度几何重建：融合 nvblox TSDF 网格与相机位姿轨迹。">
+                Metric RealSense D455 capture: fused nvblox TSDF collision geometry and camera trajectory.
+              </figcaption>
+            </figure>
+
+            <figure class="media-item">
+              <div class="media-frame ratio-fig">
+                <button type="button" class="zoom-trigger" data-full="media/web/v2/nurec-d455-ppisp.jpg">
+                  <img src="media/web/v2/nurec-d455-ppisp.jpg" alt="RealSense D455 held-out multi-view PPISP Gaussian reconstruction comparison" loading="lazy" decoding="async">
+                  <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                </button>
+              </div>
+              <figcaption data-en="RealSense D455 held-out views: PPISP exposure-compensated Gaussian rendering check."
+                          data-zh="RealSense D455 留出视角评估：PPISP 曝光补偿高斯渲染对比（点击可放大）。">
+                RealSense D455 held-out views: PPISP exposure-compensated Gaussian rendering check.
+              </figcaption>
+            </figure>
+          </div>
+          <p class="project-footnote"
+             data-en="Note: D455 RGB-D and monocular iPhone reconstructions come from separate captures; D455 preserves metric scale while monocular captures have arbitrary scale."
+             data-zh="注：D455 RGB-D 与单目 iPhone 重建源自不同采集序列；D455 管线保留真实公制尺度，单目重建具有任意尺度。">
+            Note: D455 RGB-D and monocular iPhone reconstructions come from separate captures; D455 preserves metric scale while monocular captures have arbitrary scale.
+          </p>
+        </article>
+      </div>
     </section>
-    <section id="papers"><div class="section-heading"><h2>Research manuscripts</h2><p>Selected manuscripts and accompanying demonstrations.</p></div>
-<article class="paper"><div class="paper-copy"><div class="paper-heading"><span class="paper-number">01</span><h3>Odometry-Guided Command-Space Drift Correction for a Frozen RL Quadruped-Arm Policy</h3></div><details class="abstract"><summary>Abstract</summary><p>Mounted manipulators can shift the center of mass of a quadruped and turn a zero lateral-velocity command into meter-scale corridor drift. This paper investigates this failure mode on a Unitree B2 carrying an ARX R5a arm, and further proposes a command-space correction layer that adopts FAST-LIVO2 pose estimates to adjust only the shared velocity command of a frozen, already-trained reinforcement-learning policy. The correction is policy-agnostic, i.e., the policy layer and low-level joint control remain unchanged. On real hardware, the corrector reduces the right-extreme drift from 5.18 m to 0.15 m over a 25 m corridor, a 97% reduction to the decimeter level, without retraining or an explicit CoM model.</p></details></div><div class="media-grid "><figure><a class="image-link" href="media/web/drift-correction-overview.png" target="_blank" rel="noreferrer" aria-label="Open full image: Method overview for odometry-guided command-space drift correction"><img src="media/web/drift-correction-overview.png" alt="Method overview for odometry-guided command-space drift correction" width="1636" height="772" loading="lazy" decoding="async"></a><figcaption>Method overview for odometry-guided command-space drift correction</figcaption></figure></div></article>
-<article class="paper"><div class="paper-copy"><div class="paper-heading"><span class="paper-number">02</span><h3>Security-Enhanced Formation Tracking Control for Networked Swarm Systems via Quantized Encryption-Decryption</h3></div></div><div class="media-grid "><figure><video controls playsinline preload="none" poster="media/web/ieee-paper-demo.jpg" aria-label="Networked swarm formation tracking demonstration"><source src="media/web/ieee-paper-demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/ieee-paper-demo.mp4">Open video</a>.</video><figcaption>Networked swarm formation tracking demonstration</figcaption></figure></div></article>
-<article class="paper"><div class="paper-copy"><div class="paper-heading"><span class="paper-number">03</span><h3>FormationDiffuser: Boundary-Consistent Diffusion for Long-Horizon 3D Multi-UAV Reconfiguration</h3></div></div><div class="media-grid three"><figure><video controls playsinline preload="none" poster="media/web/formation-diffuser-demo.jpg" aria-label="FormationDiffuser real-world multi-UAV reconfiguration demonstration"><source src="media/web/formation-diffuser-demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/formation-diffuser-demo.mp4">Open video</a>.</video><figcaption>FormationDiffuser real-world multi-UAV reconfiguration demonstration</figcaption></figure><figure><a class="image-link" href="media/web/formation-diffuser-1.jpg" target="_blank" rel="noreferrer" aria-label="Open full image: FormationDiffuser trajectories through a long-horizon obstacle course"><img src="media/web/formation-diffuser-1.jpg" alt="FormationDiffuser trajectories through a long-horizon obstacle course" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>FormationDiffuser trajectories through a long-horizon obstacle course</figcaption></figure><figure><a class="image-link" href="media/web/formation-diffuser-2.jpg" target="_blank" rel="noreferrer" aria-label="Open full image: FormationDiffuser multi-UAV trajectories around stacked obstacles"><img src="media/web/formation-diffuser-2.jpg" alt="FormationDiffuser multi-UAV trajectories around stacked obstacles" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>FormationDiffuser multi-UAV trajectories around stacked obstacles</figcaption></figure></div></article>
-<article class="paper"><div class="paper-copy"><div class="paper-heading"><span class="paper-number">04</span><h3>IRA: Interception-Risk-Aware Trajectory Planning for MAV Evasion from Multiple Pursuers in Cluttered Environments</h3></div><details class="abstract"><summary>Abstract</summary><p>This letter investigates trajectory planning for an autonomous micro air vehicle (MAV) evading multiple pursuers in cluttered environments. The evader MAV aims to reach a goal region while avoiding both obstacles and capture by pursuers. Unlike existing approaches that rely on predicting pursuers&#x27; future trajectories, the proposed planner explicitly incorporates interception-risk assessment into path planning and trajectory optimization, requiring only the pursuers&#x27; current positions and maximum speeds. This design is inspired by geometric methods for solving reach-avoid games, and it enables safe navigation without forecasting pursuer motions. To address situations where the goal region becomes unreachable due to complete coverage by interception-risk cells, a nearest safely reachable point (NSRP) is also introduced to terminate path search early and improve computational efficiency. The proposed approach is evaluated through five groups of simulations with different speed settings. Each group contains 100 instances with randomly generated initial positions. Compared with a baseline planner that neglects interception risk, the proposed planner significantly improves the success rate for the evader MAV to reach the goal region without being intercepted across all simulations. Real-world experiments with four MAVs further validate the proposed approach.</p></details></div><div class="media-grid "><figure><video controls playsinline preload="none" poster="media/web/ral-paper-demo.jpg" aria-label="MAV evasion trajectory planning demonstration"><source src="media/web/ral-paper-demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="media/web/ral-paper-demo.mp4">Open video</a>.</video><figcaption>MAV evasion trajectory planning demonstration</figcaption></figure></div></article>
+
+    <!-- Open-Source Robotics Stack -->
+    <section class="section-block" id="open-source">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-en="02 · Open-Source Infrastructure" data-zh="02 · 开源机器人工程栈">02 · Open-Source Infrastructure</div>
+          <h2 data-en="Public Drivers, Middleware &amp; Simulation Packages" data-zh="开源硬件驱动、中间件与仿真框架">Public Drivers, Middleware &amp; Simulation Packages</h2>
+        </div>
+        <p class="section-desc"
+           data-en="Clean, documented public repositories built to solve real hardware, Jetson, ROS 2, and Isaac Sim bottlenecks."
+           data-zh="面向真机与仿真痛点独立开发并文档化的 10 个公开仓库，覆盖 JetPack 7、Isaac ROS 5、C++17 驱动与 Zenoh 通信。">
+          Clean, documented public repositories built to solve real hardware, Jetson, ROS 2, and Isaac Sim bottlenecks.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter repositories by category">
+        <button type="button" class="filter-btn active" data-filter="all" data-en="All (10)" data-zh="全部 (10)">All (10)</button>
+        <button type="button" class="filter-btn" data-filter="edge" data-en="Edge &amp; ROS 2 Drivers (5)" data-zh="端侧与 ROS 2 驱动 (5)">Edge &amp; ROS 2 Drivers (5)</button>
+        <button type="button" class="filter-btn" data-filter="sim" data-en="Simulation &amp; Manipulation (3)" data-zh="仿真与操作框架 (3)">Simulation &amp; Manipulation (3)</button>
+        <button type="button" class="filter-btn" data-filter="sysid" data-en="System ID (2)" data-zh="动力学辨识 (2)">System ID (2)</button>
+      </div>
+
+      <div class="repo-grid">
+        <a class="repo-card" data-category="edge" href="https://github.com/wee733/isaac-ros-imx219-camera" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">isaac-ros-imx219-camera ↗</span>
+              <span class="repo-cat">Isaac ROS 5</span>
+            </div>
+            <p class="repo-desc"
+               data-en="CUDA-backed MIPI CSI IMX219 camera driver for Isaac ROS 5 (ROS 2 Lyrical) on Jetson Orin — zero-copy Argus-to-CUDA IPC RGB8 and on-demand NVENC H.264 streaming."
+               data-zh="面向 Jetson Orin / Isaac ROS 5 的 CUDA 零拷贝 IMX219 MIPI CSI 相机驱动，支持 Argus 直通 GPU IPC RGB8 与按需硬件 NVENC H.264 推流。">
+              CUDA-backed MIPI CSI IMX219 camera driver for Isaac ROS 5 (ROS 2 Lyrical) on Jetson Orin — zero-copy Argus-to-CUDA IPC RGB8 and on-demand NVENC H.264 streaming.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">C++ / CUDA</span>
+            <span class="tech-tag">JetPack 7</span>
+            <span class="tech-tag">Zero-Copy IPC</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="edge" href="https://github.com/wee733/isaac-ros-apriltag-pipeline" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">isaac-ros-apriltag-pipeline ↗</span>
+              <span class="repo-cat">Isaac ROS 5</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Composable zero-copy AprilTag detection and TF pipeline for Isaac ROS 5 supporting up to 128 per-ID tag edge sizes in YAML for nested landing pads."
+               data-zh="Isaac ROS 5 零拷贝组合式 AprilTag 位姿检测管线，支持单节点 YAML 配置多达 128 组按 ID 区分的嵌套多尺度靶标尺寸与精确缩放归一化。">
+              Composable zero-copy AprilTag detection and TF pipeline for Isaac ROS 5 supporting up to 128 per-ID tag edge sizes in YAML for nested landing pads.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">ROS 2 Lyrical</span>
+            <span class="tech-tag">CUDA IPC</span>
+            <span class="tech-tag">Multi-Scale TF</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="edge" href="https://github.com/wee733/c20d-ros2-driver" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">c20d-ros2-driver ↗</span>
+              <span class="repo-cat">C++17 Driver</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Standalone C++17 100 Hz ROS 2 serial driver for the Xianfei C-20D 2-axis gimbal — CRC framing/resync, hardware watchdog, Python client, and optional local Web panel."
+               data-zh="先飞 C-20D 二轴云台独立 C++17 100 Hz ROS 2 串口驱动：支持 XF(A5) 二进制协议 CRC 重同步、硬件看门狗超时归零、Python 客户端与本地 Web 面板。">
+              Standalone C++17 100 Hz ROS 2 serial driver for the Xianfei C-20D 2-axis gimbal — CRC framing/resync, hardware watchdog, Python client, and optional local Web panel.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">C++17</span>
+            <span class="tech-tag">100 Hz Serial</span>
+            <span class="tech-tag">ROS 2 CI</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="edge" href="https://github.com/wee733/ros2-zenoh-bridge" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">ros2-zenoh-bridge ↗</span>
+              <span class="repo-cat">Middleware</span>
+            </div>
+            <p class="repo-desc"
+               data-en="C++17 zero-transcode CDR passthrough bridge between ROS 2 and Eclipse Zenoh 1.8 with hot-reload routing, per-topic bandwidth/rate shaping, Web Console, and swarm peer management."
+               data-zh="C++17 零反序列化 CDR 透传 ROS 2 ↔ Eclipse Zenoh 1.8 动态桥接器：内置 Web 控制台、按话题限频/限带宽、热更新路由与多机集群远程配置同步。">
+              C++17 zero-transcode CDR passthrough bridge between ROS 2 and Eclipse Zenoh 1.8 with hot-reload routing, per-topic bandwidth/rate shaping, Web Console, and swarm peer management.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">C++17</span>
+            <span class="tech-tag">Eclipse Zenoh 1.8</span>
+            <span class="tech-tag">Web UI</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="edge" href="https://github.com/wee733/jetson-imx219-bringup" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">jetson-imx219-bringup ↗</span>
+              <span class="repo-cat">Jetson BSP</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Host-level MIPI CSI device-tree overlay, Argus ISP optical lens-shading calibration, and GStreamer verification for IMX219-77 on Jetson Orin + Ubuntu 24.04 / JetPack 7."
+               data-zh="Jetson Orin + Ubuntu 24.04 / JetPack 7 (L4T R39.x) 下 IMX219-77 相机底层设备树覆盖、Argus ISP 红晕校准与无 ROS 依赖 GStreamer 采集验证。">
+              Host-level MIPI CSI device-tree overlay, Argus ISP optical lens-shading calibration, and GStreamer verification for IMX219-77 on Jetson Orin + Ubuntu 24.04 / JetPack 7.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">Device Tree</span>
+            <span class="tech-tag">Argus ISP</span>
+            <span class="tech-tag">L4T R39.x</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="sim" href="https://github.com/wee733/B2Arx_Isaac_Sim" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">B2Arx_Isaac_Sim ↗</span>
+              <span class="repo-cat">Isaac Sim</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Extensible Unitree B2 + ARX R5 Isaac Sim foundation integrating stereo/LiDAR/RGB-D sensors, locomotion policies, Isaac ROS Nvblox, and Nav2."
+               data-zh="可扩展 Unitree B2 + ARX R5 Isaac Sim 仿真底座，集成双目/激光雷达/腕部 RGB-D 传感器、运动策略与 Isaac ROS Nvblox / Nav2 导航接口。">
+              Extensible Unitree B2 + ARX R5 Isaac Sim foundation integrating stereo/LiDAR/RGB-D sensors, locomotion policies, Isaac ROS Nvblox, and Nav2.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">Isaac Sim</span>
+            <span class="tech-tag">Nvblox</span>
+            <span class="tech-tag">Nav2</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="sim" href="https://github.com/wee733/arx-r5-isaac-sim" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">arx-r5-isaac-sim ↗</span>
+              <span class="repo-cat">Manipulation</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Contact-rich ARX R5A knob door-opening benchmark in Isaac Sim 6.1: cuRobo seed collection, AutoData SkillGen amplification, LeRobot v3 export, and ACT closed-loop evaluation."
+               data-zh="Isaac Sim 6.1 ARX R5A 强接触旋钮开门实验仓库：含 cuRobo 种子采集、AutoData SkillGen 跨站位增广、LeRobot v3 导出与 ACT 闭环评测。">
+              Contact-rich ARX R5A knob door-opening benchmark in Isaac Sim 6.1: cuRobo seed collection, AutoData SkillGen amplification, LeRobot v3 export, and ACT closed-loop evaluation.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">Isaac Sim 6.1</span>
+            <span class="tech-tag">AutoData</span>
+            <span class="tech-tag">LeRobot ACT</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="sim" href="https://github.com/wee733/Isaac_Ros_CuMotion_ArxR5a" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">Isaac_Ros_CuMotion_ArxR5a ↗</span>
+              <span class="repo-cat">Motion Planning</span>
+            </div>
+            <p class="repo-desc"
+               data-en="ROS 2 ros2_control, MoveIt 2, and GPU-accelerated NVIDIA Isaac ROS cuMotion planning integration for the ARX R5A 6-DoF manipulator."
+               data-zh="ARX R5A 机械臂的 ros2_control、MoveIt 2 与 NVIDIA Isaac ROS cuMotion GPU 加速无碰撞运动规划集成方案。">
+              ROS 2 ros2_control, MoveIt 2, and GPU-accelerated NVIDIA Isaac ROS cuMotion planning integration for the ARX R5A 6-DoF manipulator.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">cuMotion</span>
+            <span class="tech-tag">MoveIt 2</span>
+            <span class="tech-tag">ros2_control</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="sysid" href="https://github.com/wee733/arx-actuator-identification" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">arx-actuator-identification ↗</span>
+              <span class="repo-cat">System ID</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Grey-box ARX R5 actuator identification from 50 Hz CAN recordings — fits command delay, PD gains, friction, and target bias with PyTorch &amp; Newton/MuJoCo replay."
+               data-zh="基于实机 50 Hz CAN 激励数据的 ARX R5 灰盒执行器辨识：拟合时延、PD 增益、摩擦与偏置，并通过 PyTorch 可微模型与 Newton/MuJoCo 回放验证。">
+              Grey-box ARX R5 actuator identification from 50 Hz CAN recordings — fits command delay, PD gains, friction, and target bias with PyTorch &amp; Newton/MuJoCo replay.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">PyTorch</span>
+            <span class="tech-tag">ARX CAN SDK</span>
+            <span class="tech-tag">Newton / MuJoCo</span>
+          </div>
+        </a>
+
+        <a class="repo-card" data-category="sysid" href="https://github.com/wee733/Px4FrequencySweep" target="_blank" rel="noreferrer">
+          <div>
+            <div class="repo-head">
+              <span class="repo-name">Px4FrequencySweep ↗</span>
+              <span class="repo-cat">Flight SysID</span>
+            </div>
+            <p class="repo-desc"
+               data-en="Configurable PX4 ROS 2 chirp frequency-sweep mode with reference holding, telemetry safety checks, and ULog gain/phase/coherence analysis."
+               data-zh="基于官方 PX4 ROS 2 接口的可配置扫频飞行模式，支持线性/对数扫频、参考位置保持、安全遥测与 ULog 幅频/相频/相干性辨识分析。">
+              Configurable PX4 ROS 2 chirp frequency-sweep mode with reference holding, telemetry safety checks, and ULog gain/phase/coherence analysis.
+            </p>
+          </div>
+          <div class="stack-row">
+            <span class="tech-tag">C++ / ROS 2</span>
+            <span class="tech-tag">PX4 Interface</span>
+            <span class="tech-tag">ULog / Bode</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- System Identification & Sim-Ready Engineering -->
+    <section class="section-block" id="engineering">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-en="03 · Dynamics &amp; Sim-Ready Engineering" data-zh="03 · 动力学辨识与物理资产工程">03 · Dynamics &amp; Sim-Ready Engineering</div>
+          <h2 data-en="Real-to-Sim Modeling &amp; Mechanism Simulation" data-zh="实机动力学建模与复杂机构仿真">Real-to-Sim Modeling &amp; Mechanism Simulation</h2>
+        </div>
+        <p class="section-desc"
+           data-en="Quantitative hardware modeling and CAD-to-USD articulation work that underpin policy transfer."
+           data-zh="支撑策略真机迁移的底层物理建模工作：关节执行器辨识、飞行器扫频与闭环连杆机制仿真。">
+          Quantitative hardware modeling and CAD-to-USD articulation work that underpin policy transfer.
+        </p>
+      </div>
+
+      <div class="eng-grid">
+        <article class="eng-card">
+          <div class="eng-media">
+            <div class="media-frame">
+              <button type="button" class="zoom-trigger" data-full="media/web/recent/actuator-result.png">
+                <img src="media/web/recent/actuator-result.png" alt="ARX J6 step test: measured motion, baseline, and identified-model replay" loading="lazy" decoding="async">
+                <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+              </button>
+            </div>
+          </div>
+          <div class="eng-body">
+            <span class="eng-kicker">ARX R5 · REAL-TO-SIM</span>
+            <h3 data-en="Actuator Dynamics Identification" data-zh="机械臂执行器动力学辨识">Actuator Dynamics Identification</h3>
+            <p data-en="Identified 6-joint command delays (0–50 ms), PD gains, friction, and bias from 50 Hz chirp/step hardware logs — cutting held-out validation RMSE down to 0.0023–0.0094 rad."
+               data-zh="基于 50 Hz 实机扫频与阶跃数据辨识 6 轴指令时延（0–50 ms）、PD 增益、摩擦与偏置，时延对齐后留出轨迹验证 RMSE 降至 0.0023–0.0094 rad。">
+              Identified 6-joint command delays (0–50 ms), PD gains, friction, and bias from 50 Hz chirp/step hardware logs — cutting held-out validation RMSE down to 0.0023–0.0094 rad.
+            </p>
+            <div class="eng-footer">
+              <span class="tech-tag">PyTorch · Newton · MuJoCo</span>
+              <a href="https://github.com/wee733/arx-actuator-identification" target="_blank" rel="noreferrer" data-en="Code ↗" data-zh="源码 ↗">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="eng-card">
+          <div class="eng-media">
+            <div class="media-frame">
+              <button type="button" class="zoom-trigger" data-full="media/web/recent/flight-identification-result.png">
+                <img src="media/web/recent/flight-identification-result.png" alt="Flight-test frequency response across roll, pitch, and yaw" loading="lazy" decoding="async">
+                <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+              </button>
+            </div>
+          </div>
+          <div class="eng-body">
+            <span class="eng-kicker">PX4 · FLIGHT DYNAMICS</span>
+            <h3 data-en="PX4 Frequency-Sweep Identification" data-zh="PX4 无人机扫频飞行辨识">PX4 Frequency-Sweep Identification</h3>
+            <p data-en="Implemented a ROS 2 chirp excitation flight mode with telemetry guards and ULog frequency-response analysis (gain, phase, coherence) to calibrate closed-loop flight simulators."
+               data-zh="基于官方 PX4 ROS 2 接口开发线性/对数扫频激励模式，从飞行 ULog 提取横滚、俯仰、偏航幅相与相干性曲线，直接标定闭环飞行仿真模型。">
+              Implemented a ROS 2 chirp excitation flight mode with telemetry guards and ULog frequency-response analysis (gain, phase, coherence) to calibrate closed-loop flight simulators.
+            </p>
+            <div class="eng-footer">
+              <span class="tech-tag">C++ · ROS 2 · ULog</span>
+              <a href="https://github.com/wee733/Px4FrequencySweep" target="_blank" rel="noreferrer" data-en="Code ↗" data-zh="源码 ↗">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="eng-card">
+          <div class="eng-media">
+            <div class="media-frame video-shell">
+              <span class="media-badge" data-en="PHYSX CLOSED-LOOP" data-zh="PhysX 闭环连杆">PHYSX CLOSED-LOOP</span>
+              <video controls playsinline preload="none" poster="media/web/recent/station-closing.jpg"
+                     data-aria-en="CAD-to-USD docking station closing and centering a drone in PhysX"
+                     data-aria-zh="CAD 转 USD 自动停机坪闭环连杆收拢对中 PhysX 仿真"
+                     aria-label="CAD-to-USD docking station closing and centering a drone in PhysX">
+                <source src="media/web/recent/station-closing.mp4" type="video/mp4">
+              </video>
+              <div class="video-overlay" aria-hidden="true">
+                <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="eng-body">
+            <span class="eng-kicker">STEP → OPENUSD · USDPHYSICS</span>
+            <h3 data-en="CAD-to-USD Docking Station" data-zh="停机坪 CAD-to-USD 闭环机构仿真">CAD-to-USD Docking Station</h3>
+            <p data-en="Converted a full landing-station CAD assembly into a physics-ready USD asset featuring a single driven rotor actuating a four-bar passive centering linkage under drone contact."
+               data-zh="将完整停机平台 STEP 装配重构为 UsdPhysics 资产，构建单驱动转子带动四路被动对中横杠的闭环连杆约束，并在 PhysX 中验证无人机接触收拢过程。">
+              Converted a full landing-station CAD assembly into a physics-ready USD asset featuring a single driven rotor actuating a four-bar passive centering linkage under drone contact.
+            </p>
+            <div class="eng-footer">
+              <span class="tech-tag">OpenUSD · PhysX</span>
+              <button type="button" class="link-chip zoom-trigger" style="width:auto;height:auto;cursor:pointer;" data-full="media/web/recent/station-linkage.png" data-en="Cutaway View" data-zh="查看连杆剖视图">Cutaway View</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Research Manuscripts -->
+    <section class="section-block" id="papers">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-en="04 · Research Manuscripts" data-zh="04 · 论文与实验演示">04 · Research Manuscripts</div>
+          <h2 data-en="Selected Papers &amp; Accompanying Demonstrations" data-zh="代表性研究论文与演示">Selected Papers &amp; Accompanying Demonstrations</h2>
+        </div>
+        <p class="section-desc"
+           data-en="Research spanning quadruped-arm drift correction, multi-UAV diffusion planning, evasion games, and secure swarm control."
+           data-zh="涵盖四足机械臂实机漂移修正、多无人机扩散编队规划、追逃博弈避障与安全集群控制。">
+          Research spanning quadruped-arm drift correction, multi-UAV diffusion planning, evasion games, and secure swarm control.
+        </p>
+      </div>
+
+      <div class="paper-list">
+        <article class="paper-card">
+          <div>
+            <div class="paper-meta">
+              <span class="paper-num">P01</span>
+              <span class="paper-topic" data-en="Quadruped-Arm Deployment · Real Hardware" data-zh="四足机械臂真机部署">Quadruped-Arm Deployment · Real Hardware</span>
+            </div>
+            <h3>Odometry-Guided Command-Space Drift Correction for a Frozen RL Quadruped-Arm Policy</h3>
+            <p class="paper-takeaway"
+               data-en="A policy-agnostic command-space corrector using FAST-LIVO2 pose estimates reduces real-world Unitree B2 + ARX R5A corridor drift from 5.18 m to 0.15 m over 25 m (97% reduction) without retraining."
+               data-zh="在冻结 RL 策略外层接入基于 FAST-LIVO2 位姿的指令空间纠偏模块，无需重训或显式质心建模，在 25 m 真机走廊中将横向偏移由 5.18 m 压至 0.15 m（降低 97%）。">
+              A policy-agnostic command-space corrector using FAST-LIVO2 pose estimates reduces real-world Unitree B2 + ARX R5A corridor drift from 5.18 m to 0.15 m over 25 m (97% reduction) without retraining.
+            </p>
+            <details class="abstract">
+              <summary data-en="Read Abstract" data-zh="展开英文摘要">Read Abstract</summary>
+              <p>Mounted manipulators can shift the center of mass of a quadruped and turn a zero lateral-velocity command into meter-scale corridor drift. This paper investigates this failure mode on a Unitree B2 carrying an ARX R5a arm, and further proposes a command-space correction layer that adopts FAST-LIVO2 pose estimates to adjust only the shared velocity command of a frozen, already-trained reinforcement-learning policy. The correction is policy-agnostic, i.e., the policy layer and low-level joint control remain unchanged. On real hardware, the corrector reduces the right-extreme drift from 5.18 m to 0.15 m over a 25 m corridor, a 97% reduction to the decimeter level, without retraining or an explicit CoM model.</p>
+            </details>
+          </div>
+          <div class="paper-media-stack">
+            <figure class="media-item">
+              <div class="media-frame natural">
+                <button type="button" class="zoom-trigger" data-full="media/web/drift-correction-overview.png">
+                  <img src="media/web/drift-correction-overview.png" alt="Method overview for odometry-guided command-space drift correction" loading="lazy" decoding="async">
+                  <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                </button>
+              </div>
+              <figcaption data-en="Method overview: command-space drift correction for a frozen RL policy."
+                          data-zh="方法框图：面向冻结全身 RL 策略的指令空间漂移修正架构。">
+                Method overview: command-space drift correction for a frozen RL policy.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="paper-card">
+          <div>
+            <div class="paper-meta">
+              <span class="paper-num">P02</span>
+              <span class="paper-topic" data-en="Multi-UAV Planning · Diffusion Models" data-zh="多无人机编队 · 扩散规划">Multi-UAV Planning · Diffusion Models</span>
+            </div>
+            <h3>FormationDiffuser: Boundary-Consistent Diffusion for Long-Horizon 3D Multi-UAV Reconfiguration</h3>
+            <p class="paper-takeaway"
+               data-en="Boundary-consistent diffusion planning for long-horizon 3D multi-UAV formation reconfiguration across dense obstacle courses, validated in real-world multi-drone flights."
+               data-zh="面向长时域三维多无人机编队重构的边界一致扩散规划框架，在复杂障碍场中完成真机多机飞行验证。">
+              Boundary-consistent diffusion planning for long-horizon 3D multi-UAV formation reconfiguration across dense obstacle courses, validated in real-world multi-drone flights.
+            </p>
+          </div>
+          <div class="paper-media-stack">
+            <figure class="media-item">
+              <div class="media-frame ratio-16-9 video-shell">
+                <span class="media-badge" data-en="REAL MULTI-UAV" data-zh="多机真机实拍">REAL MULTI-UAV</span>
+                <video controls playsinline preload="none" poster="media/web/formation-diffuser-demo.jpg"
+                       aria-label="FormationDiffuser real-world multi-UAV reconfiguration demonstration">
+                  <source src="media/web/formation-diffuser-demo.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay" aria-hidden="true">
+                  <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                </div>
+              </div>
+            </figure>
+            <div class="paper-sub-grid">
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 cover">
+                  <button type="button" class="zoom-trigger" data-full="media/web/formation-diffuser-1.jpg">
+                    <img src="media/web/formation-diffuser-1.jpg" alt="FormationDiffuser trajectories through a long-horizon obstacle course" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+              </figure>
+              <figure class="media-item">
+                <div class="media-frame ratio-16-9 cover">
+                  <button type="button" class="zoom-trigger" data-full="media/web/formation-diffuser-2.jpg">
+                    <img src="media/web/formation-diffuser-2.jpg" alt="FormationDiffuser multi-UAV trajectories around stacked obstacles" loading="lazy" decoding="async">
+                    <span class="zoom-hint" data-en="Zoom" data-zh="放大">Zoom</span>
+                  </button>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper-card">
+          <div>
+            <div class="paper-meta">
+              <span class="paper-num">P03</span>
+              <span class="paper-topic" data-en="MAV Trajectory Planning · Reach-Avoid" data-zh="微小型无人机轨迹规划 · 追逃避障">MAV Trajectory Planning · Reach-Avoid</span>
+            </div>
+            <h3>IRA: Interception-Risk-Aware Trajectory Planning for MAV Evasion from Multiple Pursuers in Cluttered Environments</h3>
+            <p class="paper-takeaway"
+               data-en="Geometric interception-risk trajectory planning and nearest safely reachable point (NSRP) early termination for agile MAV evasion in cluttered environments, validated with 4 physical MAVs."
+               data-zh="无需预测追击者未来轨迹，引入几何拦截风险评估与最近安全可达点早停机制，在 5 组 500 例仿真与 4 架实机追逃实验中显著提升脱逃成功率。">
+              Geometric interception-risk trajectory planning and nearest safely reachable point (NSRP) early termination for agile MAV evasion in cluttered environments, validated with 4 physical MAVs.
+            </p>
+            <details class="abstract">
+              <summary data-en="Read Abstract" data-zh="展开英文摘要">Read Abstract</summary>
+              <p>This letter investigates trajectory planning for an autonomous micro air vehicle (MAV) evading multiple pursuers in cluttered environments. The evader MAV aims to reach a goal region while avoiding both obstacles and capture by pursuers. Unlike existing approaches that rely on predicting pursuers' future trajectories, the proposed planner explicitly incorporates interception-risk assessment into path planning and trajectory optimization, requiring only the pursuers' current positions and maximum speeds. This design is inspired by geometric methods for solving reach-avoid games, and it enables safe navigation without forecasting pursuer motions. To address situations where the goal region becomes unreachable due to complete coverage by interception-risk cells, a nearest safely reachable point (NSRP) is also introduced to terminate path search early and improve computational efficiency. The proposed approach is evaluated through five groups of simulations with different speed settings. Each group contains 100 instances with randomly generated initial positions. Compared with a baseline planner that neglects interception risk, the proposed planner significantly improves the success rate for the evader MAV to reach the goal region without being intercepted across all simulations. Real-world experiments with four MAVs further validate the proposed approach.</p>
+            </details>
+          </div>
+          <div class="paper-media-stack">
+            <figure class="media-item">
+              <div class="media-frame ratio-16-9 video-shell">
+                <span class="media-badge" data-en="4-MAV REAL DEMO" data-zh="4 机真机追逃演示">4-MAV REAL DEMO</span>
+                <video controls playsinline preload="none" poster="media/web/ral-paper-demo.jpg"
+                       aria-label="MAV evasion trajectory planning demonstration">
+                  <source src="media/web/ral-paper-demo.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay" aria-hidden="true">
+                  <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                </div>
+              </div>
+              <figcaption data-en="Real-world 4-MAV cluttered-environment evasion demonstration."
+                          data-zh="杂乱障碍环境下的 4 机真机拦截风险感知追逃演示。">
+                Real-world 4-MAV cluttered-environment evasion demonstration.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="paper-card">
+          <div>
+            <div class="paper-meta">
+              <span class="paper-num">P04</span>
+              <span class="paper-topic" data-en="Networked Swarm Control · Security" data-zh="网络化集群安全编队控制">Networked Swarm Control · Security</span>
+            </div>
+            <h3>Security-Enhanced Formation Tracking Control for Networked Swarm Systems via Quantized Encryption-Decryption</h3>
+            <p class="paper-takeaway"
+               data-en="Quantized encryption–decryption framework enabling privacy- and security-enhanced distributed formation tracking over networked multi-agent swarm links."
+               data-zh="结合量化加解密机制设计安全增强型网络化集群编队跟踪控制，保障多机通信链路上的状态隐私与协同稳定性。">
+              Quantized encryption–decryption framework enabling privacy- and security-enhanced distributed formation tracking over networked multi-agent swarm links.
+            </p>
+          </div>
+          <div class="paper-media-stack">
+            <figure class="media-item">
+              <div class="media-frame ratio-16-9 video-shell">
+                <span class="media-badge" data-en="SWARM DEMO" data-zh="集群演示">SWARM DEMO</span>
+                <video controls playsinline preload="none" poster="media/web/ieee-paper-demo.jpg"
+                       aria-label="Networked swarm formation tracking demonstration">
+                  <source src="media/web/ieee-paper-demo.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay" aria-hidden="true">
+                  <div class="play-circle"><svg viewBox="0 0 16 16"><path d="M4.5 2.7 13 8l-8.5 5.3V2.7Z"/></svg></div>
+                </div>
+              </div>
+              <figcaption data-en="Networked swarm encrypted formation tracking demonstration."
+                          data-zh="网络化集群量化加密编队跟踪控制演示。">
+                Networked swarm encrypted formation tracking demonstration.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
-  <footer class="container"><span>Bozhao Li · <a href="mailto:libozhaovo@buaa.edu.cn">Email</a> · <a href="https://github.com/wee733/wee733.github.io" target="_blank" rel="noreferrer">Site source</a></span></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-en="Bozhao Li · Beihang University · Robotics &amp; Embodied AI" data-zh="李博钊 · 北京航空航天大学 · 机器人与具身智能">Bozhao Li · Beihang University · Robotics &amp; Embodied AI</span>
+      <div class="footer-links">
+        <a href="mailto:libozhaovo@buaa.edu.cn">Email</a>
+        <a href="https://github.com/wee733" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/wee733/wee733.github.io" target="_blank" rel="noreferrer" data-en="Site source" data-zh="主页源码">Site source</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&times;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
